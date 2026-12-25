@@ -1,0 +1,16 @@
+*
+!LICENSE
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!garden.js
+!profile.mjs
+!server.mjs
+!limits.mjs
+!apps
+**/node_modules
+**/dist
+**/dist-ssr
+**/test-results
+**/playwright-report
+**/.env*
