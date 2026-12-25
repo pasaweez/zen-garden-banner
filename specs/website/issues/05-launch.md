@@ -16,5 +16,5 @@ Needs the preview and a yes from the owner.
 - A native speaker has checked the Japanese.
 - A real iPhone and a real Android phone each saved an animated GIF.
 - The privacy page has the owner's contact.
-- Memory is measured under load and the limit is set from that number.
+- Memory is measured under load and the limit is set from that number. Done: 83 MiB at most, so the limit stays at 128 MB. See [spikes/server-memory](../../../spikes/server-memory/README.md).
 - `NOINDEX` is off.

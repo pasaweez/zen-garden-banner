@@ -17,7 +17,7 @@ export function NameForm(props: Props) {
   return (
     <form
       method="get"
-      className="flex w-full gap-2"
+      className="flex w-full gap-2 max-[380px]:flex-col"
       onSubmit={(event) => {
         event.preventDefault();
         props.onDraw();

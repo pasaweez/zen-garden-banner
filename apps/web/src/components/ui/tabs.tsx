@@ -27,7 +27,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        '-mb-px min-h-11 border-b-2 border-transparent px-3 whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:-outline-offset-3 data-[state=active]:border-primary data-[state=active]:text-foreground',
+        '-mb-px min-h-11 border-b-2 border-transparent px-3 whitespace-nowrap max-[380px]:px-1.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:-outline-offset-3 data-[state=active]:border-primary data-[state=active]:text-foreground',
         className,
       )}
       {...props}

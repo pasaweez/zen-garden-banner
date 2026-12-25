@@ -33,10 +33,11 @@ export function OptionRow({ field, ...rest }: Props<Field>) {
 function ChoiceRow({ field, options, onChange }: Props<ChoiceField>) {
   const { i18n } = useLingui();
   const id = useId();
+  // On a phone, a select too wide for the row goes below its label, so no choice is cut.
   return (
-    <div className={ROW}>
+    <div className={`${ROW} max-sm:flex-wrap max-sm:gap-y-1 max-sm:py-1`}>
       <label htmlFor={id}>{i18n._(field.label)}</label>
-      <div className={CONTROL}>
+      <div className={`${CONTROL} max-sm:min-w-max`}>
         <NativeSelect
           id={id}
           value={options[field.key]}
