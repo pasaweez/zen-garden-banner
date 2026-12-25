@@ -1,0 +1,143 @@
+import { AxeBuilder } from '@axe-core/playwright';
+import { expect, test as base, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import {
+  gif,
+  HEIGHT,
+  parseOptions,
+  WIDTH,
+  type Profile,
+} from '../src/lib/garden.ts';
+
+let visitor = 0;
+
+const test = base.extend<{ page: Page }>({
+  // Motion is off, so two pictures of one garden are equal. Each test is its own visitor, so the
+  // limits of the server do not mix.
+  page: async ({ page }, use, { workerIndex }) => {
+    const errors: string[] = [];
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
+    await page.setExtraHTTPHeaders({
+      'cf-connecting-ip': `10.0.${workerIndex % 256}.${++visitor}`,
+    });
+    await use(page);
+    expect(errors).toEqual([]);
+  },
+});
+
+const picture = (page: Page) =>
+  page
+    .locator('canvas')
+    .evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+
+const garden = (page: Page, name: string) =>
+  page.getByRole('img', { name: `Zen garden of ${name}` });
+
+async function draw(page: Page, name: string) {
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'GitHub username' }).fill(name);
+  const answer = page.waitForResponse('**/api/garden?*');
+  await page.getByRole('button', { name: 'Draw garden' }).click();
+  await expect(garden(page, name)).toBeVisible();
+  return (await (await answer).json()) as Profile;
+}
+
+async function chooseAutumn(page: Page) {
+  await page.getByRole('tab', { name: 'Season' }).click();
+  await page.getByRole('combobox', { name: 'Season' }).selectOption('Autumn');
+  await expect(page).toHaveURL(/o=season%3Dautumn/);
+}
+
+test('a drawn and changed garden is the same after a reload', async ({
+  page,
+}) => {
+  await draw(page, 'stone-friend');
+  const summer = await picture(page);
+  await chooseAutumn(page);
+  await expect.poll(() => picture(page)).not.toBe(summer);
+  const autumn = await picture(page);
+  await page.reload();
+  await expect(garden(page, 'stone-friend')).toBeVisible();
+  await expect.poll(() => picture(page)).toBe(autumn);
+});
+
+test('the garden fits the window and stays in every language', async ({
+  page,
+}) => {
+  await draw(page, 'stone-friend');
+  const before = await picture(page);
+  for (const [link, option, address] of [
+    ['EN', 'Rake pattern', '/?u=stone-friend'],
+    ['ไทย', 'ลายคราด', '/th/?u=stone-friend'],
+    ['日本語', '砂紋', '/ja/?u=stone-friend'],
+  ] as const) {
+    await page.getByRole('link', { name: link, exact: true }).click();
+    await expect(page).toHaveURL(address);
+    const first = page.getByRole('combobox', { name: option });
+    await expect(first).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('canvas')).toBeInViewport({ ratio: 1 });
+    expect(await picture(page)).toBe(before);
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      ),
+    ).toBe(0);
+  }
+
+  const scrollDown = () => page.evaluate(() => scrollTo(0, 400));
+  await scrollDown();
+  await expect(page.locator('canvas')).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 844, height: 450 });
+  await scrollDown();
+  await expect(page.locator('canvas')).not.toBeInViewport({ ratio: 1 });
+});
+
+test('the saved files hold the garden on the screen', async ({ page }) => {
+  const profile = await draw(page, 'stone-friend');
+  await chooseAutumn(page);
+
+  const save = async (name: string) => {
+    const waiting = page.waitForEvent('download');
+    await page.getByRole('button', { name }).click();
+    const file = await waiting;
+    return {
+      name: file.suggestedFilename(),
+      bytes: await readFile(await file.path()),
+    };
+  };
+
+  const moving = await save('GIF, dark');
+  expect(moving.name).toBe('zen-garden-stone-friend-dark.gif');
+  const expected = await gif(profile, parseOptions('season=autumn'), 'dark');
+  expect(moving.bytes.equals(expected)).toBe(true);
+
+  const still = await save('PNG, light');
+  expect(still.name).toBe('zen-garden-stone-friend-light.png');
+  expect(still.bytes.toString('latin1', 1, 4)).toBe('PNG');
+  expect(still.bytes.readUInt32BE(16)).toBe(WIDTH);
+  expect(still.bytes.readUInt32BE(20)).toBe(HEIGHT);
+});
+
+test('works with the keyboard and has no axe findings', async ({ page }) => {
+  const scan = async () =>
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  await page.goto('/');
+  await scan();
+  await page.getByRole('textbox', { name: 'GitHub username' }).focus();
+  await page.keyboard.type('stone-friend');
+  await page.keyboard.press('Enter');
+  await expect(garden(page, 'stone-friend')).toBeVisible();
+  await page.getByRole('tab', { name: 'Sand' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('slider', { name: 'Most stones' })).toBeVisible();
+  await scan();
+  await page.goto('/privacy/');
+  await scan();
+});
