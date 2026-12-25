@@ -17,11 +17,36 @@ export function toGarden(user, now = Date.now()) {
 
 export class NotFound extends Error {}
 
-export async function readProfile(u, token) {
-  const r = await fetch(process.env.GITHUB_GRAPHQL_URL || 'https://api.github.com/graphql', { method: 'POST', signal: AbortSignal.timeout(20000),
+// GitHub asks us to make no calls for this many seconds.
+export class Stopped extends Error {
+  constructor(message, seconds) {
+    super(message);
+    this.seconds = seconds;
+  }
+}
+
+function stopSeconds(r, j, now) {
+  const retryAfter = r.headers.get('retry-after');
+  const empty = r.headers.get('x-ratelimit-remaining') === '0';
+  const limited = j.errors?.some(e => e.type === 'RATE_LIMITED');
+  // A 403 is also how GitHub refuses a bad token, so it needs a sign of a limit.
+  const stop = r.status === 429
+    || (r.status === 200 && limited)
+    || (r.status === 403 && (retryAfter !== null || empty || limited || /rate limit/i.test(j.message)));
+  if (!stop) return 0;
+  if (Number(retryAfter) > 0) return Math.ceil(Number(retryAfter));
+  const reset = Math.ceil(Number(r.headers.get('x-ratelimit-reset')) - now / 1000);
+  return empty && reset > 0 ? reset : 60;
+}
+
+export async function readProfile(u, token, { timeout = 20000, now = Date.now } = {}) {
+  const r = await fetch(process.env.GITHUB_GRAPHQL_URL || 'https://api.github.com/graphql', { method: 'POST', signal: AbortSignal.timeout(timeout),
     headers: { authorization: `bearer ${token}`, 'content-type': 'application/json', 'user-agent': 'zen-garden-banner' }, body: JSON.stringify({ query: QUERY, variables: { u } }) });
-  const j = await r.json().catch(() => ({}));
+  const j = (await r.json().catch(() => null)) ?? {};
   if (j.errors?.some(e => e.type === 'NOT_FOUND')) throw new NotFound(`No GitHub user named "${u}". Organizations do not work yet.`);
   if (j.data?.user && !j.errors?.length) return toGarden(j.data.user); // with errors the answer may be partial
-  throw Error(`GitHub answered ${r.status}: ${JSON.stringify(j.errors ?? j.message ?? '')}`);
+  const message = `GitHub answered ${r.status}: ${JSON.stringify(j.errors ?? j.message ?? '')}`;
+  const seconds = stopSeconds(r, j, now());
+  if (seconds) throw new Stopped(message, seconds);
+  throw Error(message);
 }
