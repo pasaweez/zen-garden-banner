@@ -102,7 +102,7 @@ States:
 |---|---|
 | Loading | The old garden stays, the button is off, "Reading name" |
 | Error | The old garden and the typed name stay, with the message |
-| A shared link opens | The layout after drawing, with a loading line, not the sign |
+| A shared link opens | The layout after drawing, with a loading line, not the sign. A small script file in the head sets this before the page shows |
 | A shared link fails | The sign with the name filled in, and the message |
 | No repositories | "This garden waits for its first stone" |
 

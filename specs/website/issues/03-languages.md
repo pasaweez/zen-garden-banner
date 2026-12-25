@@ -8,4 +8,3 @@ Done when:
 - Changing the language keeps the garden, its options, and the scroll position.
 - The build fails when a translation is missing.
 - No text overflows at 390 px in the three languages.
-- A native speaker has checked the Japanese.

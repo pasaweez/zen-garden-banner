@@ -15,7 +15,7 @@ Address: `https://zen-garden-banner.helix-code-labs.com`
 |---|---|---|
 | 400 | `bad_name` | Not a GitHub username |
 | 404 | `not_found` | GitHub does not know it, or it is on the block list |
-| 429 | `rate_limited` | This visitor asked too often |
+| 429 | `rate_limited` | This visitor asked too often, or has 2 lookups running |
 | 503 | `busy` | A limit for all visitors, too many lookups at once, or GitHub said stop |
 | 502 | `github_down` | GitHub did not give a good answer |
 
@@ -40,7 +40,7 @@ Headers:
 
 Page address: `?u=<name>&o=<options in the format of formatOptions>`.
 
-Settings: `GITHUB_TOKEN`, `HOST` (127.0.0.1), `PORT` (4810), `STATIC_DIR`, `BLOCKED_NAMES`, and `GITHUB_GRAPHQL_URL` for tests.
+Settings: `GITHUB_TOKEN`, `HOST` (127.0.0.1), `PORT` (4810), `STATIC_DIR`, `BLOCKED_NAMES`, `NOINDEX` (`1` sends `X-Robots-Tag: noindex`), and `GITHUB_GRAPHQL_URL` for tests.
 
 ## Parts
 
@@ -59,15 +59,15 @@ We follow the test pyramid: many small tests, some in the middle, few through th
 |---|---|---|
 | Unit | `node test.mjs`, `node --test`, Vitest | Garden, options, GIF. Limits with a fake clock: each row, IPv6 /64, two visitors, the window end. Address to options and back. Username cleaning. |
 | Integration | `node --test`: the real server on a real port with a fake GitHub | Each row of the error table, cache, GitHub stop and restart, headers, path tricks, `//`, block list, logs without names or addresses |
-| Integration | Vitest with Testing Library: the real page with router and Lingui, and a fake `fetch` | Draw, each error code as text, options change the address, a late answer does not replace a newer one |
-| Built files | `node --test` on `apps/web/dist` | Each language file has its own text, title, `lang`, `hreflang`, and canonical link |
+| Integration | Vitest with Testing Library: the real page with router and Lingui, and a fake `fetch` | Draw, each error code as text, options change the address, a late answer does not replace a newer one, a shared link that loads or fails, no repositories, the Back button, a paused start with reduced motion |
+| Built files | `node --test` on `apps/web/dist` | Each language file has its own text, title, `lang`, `hreflang`, and canonical link. The first load is under 220 KB |
 | End to end | Playwright on the built image with a fake GitHub. Chromium at 1440 px and WebKit at 390 px | Four journeys, below |
 | After deploy | A script against the live address | Three languages, one real garden, headers |
 
 Journeys, 8 runs in all:
 
 1. Type a name, see the garden, change options, reload, and see the same garden.
-2. Switch to Thai and Japanese and keep the garden. Nothing is wider than the screen. The garden and the first option are on the screen together.
+2. Switch to Thai and Japanese and keep the garden. Nothing is wider than the screen. The garden and the first option are on the screen together. In a window 450 px high the garden scrolls away.
 3. Save a GIF and a PNG. The GIF has the same bytes as the one Node makes from the same JSON.
 4. Keyboard only, with an axe check of each page, and no error in the console under the real headers.
 
@@ -90,5 +90,5 @@ Rules:
 1. CI has read-only rights. Only the job that runs our own Action may write to the repository, and it installs no packages. Only the publish job on `main` may write packages. It pushes the same image that the browser tests used.
 2. The host pins the image by digest. The container has a read-only disk, no extra rights, a normal user, no open port, and a memory limit.
 3. The tunnel and DNS get one new name. The old rules are saved first.
-4. The site goes up with `noindex` first, for the owner to check. `noindex` goes away after the owner says yes. A native check of the Japanese and a test on real phones come before that.
+4. The site goes up with `NOINDEX=1` first, for the owner to check. `noindex` goes away after the owner says yes. A native check of the Japanese and a test on real phones come before that.
 5. Undo: put the old rules back and stop the container. No data is lost, because none is stored.
