@@ -382,13 +382,10 @@ describe('api', () => {
     ['null', github.answer(200, null)],
     ['a broken user', github.answer(200, { data: { user: {} } })],
     ['a dropped connection', (res) => res.destroy()],
-    ['no answer in time', () => {}],
   ]) {
     test(`github_down for ${title}, and it is not cached`, async () => {
       reset();
-      // Short only where it must run out: a slow machine could miss it too.
-      const short = title === 'no answer in time';
-      const app = await start(short ? { githubTimeout: 100 } : {});
+      const app = await start();
       github.reply = reply;
       const r = await garden(app, 'octo');
       assert.equal(r.status, 502);
@@ -397,6 +394,16 @@ describe('api', () => {
       assert.equal((await garden(app, 'octo')).status, 200);
     });
   }
+
+  // Alone: a later good call could miss so short a time on a slow machine.
+  test('github_down when GitHub gives no answer in time', async () => {
+    reset();
+    const app = await start({ githubTimeout: 100 });
+    github.reply = () => {};
+    const r = await garden(app, 'octo');
+    assert.equal(r.status, 502);
+    assert.deepEqual(r.json, { code: 'github_down' });
+  });
 
   test('an unexpected error gives 500 and the server goes on', async () => {
     reset();
@@ -408,7 +415,9 @@ describe('api', () => {
         throw Error('boom');
       },
     });
-    assert.equal((await garden(app, 'octo')).status, 500);
+    const r = await garden(app, 'octo');
+    assert.equal(r.status, 500);
+    assert.equal(r.headers['cache-control'], 'no-store');
     assert.equal((await garden(app, 'octo')).status, 200);
   });
 
@@ -436,7 +445,10 @@ describe('site', () => {
   });
 
   const common = (r) => {
-    assert.match(r.headers['content-security-policy'], /^default-src 'none'; /);
+    assert.equal(
+      r.headers['content-security-policy'],
+      "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+    );
     assert.equal(r.headers['x-content-type-options'], 'nosniff');
     assert.equal(r.headers['referrer-policy'], 'no-referrer');
     assert.equal(r.headers['strict-transport-security'], 'max-age=31536000');

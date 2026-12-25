@@ -174,6 +174,10 @@ export function createApp({
       res.setHeader(name, value);
     }
     if (noindex) res.setHeader('x-robots-tag', 'noindex');
+    // Set here so that a redirect, a 405 or a 500 from the API has it too.
+    if (/^\/api\/garden(\?|$)/.test(req.url)) {
+      res.setHeader('cache-control', 'no-store');
+    }
     // The path is matched as sent: parsing it as a URL would read //x as a host.
     if (!req.url.startsWith('/')) return plain(req, res, 400, 'Bad request');
     if (req.headers['x-forwarded-proto'] === 'http') {
@@ -198,7 +202,6 @@ export function createApp({
       const { status, body } = await garden(query, visitor);
       const headers = {
         'content-type': 'application/json; charset=utf-8',
-        'cache-control': 'no-store',
       };
       if (body.retryAfter) headers['retry-after'] = body.retryAfter;
       send(req, res, status, headers, JSON.stringify(body));
