@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-25 11:58+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ja\n"
+
+#. placeholder {0}: 12
+#: src/routes/{-$locale}/index.tsx:17
+msgid "{0, plural, one {# stone} other {# stones}}"
+msgstr "{0, plural, other {石 # 個}}"
+
+#: src/routes/{-$locale}/index.tsx:21
+msgid "From profile"
+msgstr "プロフィールに合わせる"
+
+#: src/routes/{-$locale}/index.tsx:18
+msgid "GitHub username"
+msgstr "GitHubユーザー名"
+
+#: src/routes/{-$locale}/index.tsx:22
+msgid "Light"
+msgstr "ライト"
+
+#: src/routes/{-$locale}/index.tsx:21
+msgid "Rake pattern"
+msgstr "砂紋"
+
+#: src/routes/{-$locale}/index.tsx:20
+msgid "Sand"
+msgstr "砂"
+
+#: src/routes/{-$locale}/index.tsx:19
+msgid "Save GIF"
+msgstr "GIFを保存"
+
+#: src/routes/{-$locale}/index.tsx:20
+msgid "Stones"
+msgstr "石"
+
+#: src/routes/{-$locale}/index.tsx:17
+msgid "Your GitHub, as a zen garden"
+msgstr "あなたのGitHubを枯山水に"
