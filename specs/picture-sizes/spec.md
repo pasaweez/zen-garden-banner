@@ -16,23 +16,23 @@ Two choices in the Save panel, above the four save buttons.
 
 | Name | Pixels at 1x | Files | For |
 |---|---|---|---|
-| Banner (default) | 840 x 324 | GIF, PNG | GitHub, as today |
+| Banner (default) | 840 x 324 | GIF, PNG | A GitHub profile |
 | LinkedIn cover | 1584 x 396 | PNG only | The cover of a personal profile. LinkedIn takes JPG or PNG there, and no GIF |
-| Post | 1200 x 630 | GIF, PNG | A LinkedIn post, and the picture of a shared link |
+| Post | 1200 x 630 | GIF, PNG | A LinkedIn post, and the picture of a shared link on LinkedIn or Facebook |
 
-**Sharpness**: 1x, 2x, 3x. The default is 2x. The panel shows the result, such as "3168 x 792 pixels".
+**Sharpness**: 1x, 2x, 3x. The default is 2x. The panel shows the result, such as "3168 x 792 pixels". So a saved Banner is 1680 x 648 by default. The Action still makes 840 x 324.
 
 - For LinkedIn cover, the two GIF buttons are off, with one line that says why.
 - The garden on the screen changes to the chosen size, so it still shows what the visitor saves.
-- File names hold the size and sharpness: `zen-garden-<name>-linkedin-cover-2x-dark.png`.
+- File names hold the size and sharpness: `zen-garden-<name>-banner-2x-dark.gif`, `zen-garden-<name>-linkedin-cover-2x-dark.png`.
 - A new size or sharpness clears the ready file, as an option change does today.
 
 Sizes and rules come from the [platform notes](../../spikes/picture-sizes/platforms.md). Of 11 export tools, 8 have a scale choice and 3 have platform sizes ([notes](../../spikes/picture-sizes/export-ui.md)).
 
 ## How it draws
 
-- **More sand, same garden.** The 840 x 324 garden stays whole in the middle. The raked sand and the leaves go on to the edges. Stones are never cropped or stretched.
-- **Whole-number cells.** A garden pixel becomes a square of `c` output pixels. `c` is the largest whole number for which the garden fits the size at 1x, times the sharpness. If no whole number of cells fills the size, the last cell is cut.
+- **More sand, same garden.** The 840 x 324 garden stays whole in the middle. The raked sand and the leaves go on to the edges. Stones are never cropped or stretched. With "Wall and veranda" on, the wall and the veranda move to the edges of the picture, and the other objects stay with the garden.
+- **Whole-number cells.** A garden pixel becomes a square of `c` output pixels. `c` is the largest whole number for which the garden fits the size at 1x, times the sharpness. If no whole number of cells fills the size, the last cell is cut. At Post, "Pixel size" therefore also changes how large the garden is: 840, 1120, or 1050 pixels wide for Small, Medium, and Large. A fixed `c` would avoid this, but the default garden would be 840 wide with more empty sand.
 - **Sharpness does not change the art.** "Pixel size" in the Season tab still does. It is a style: it also changes the width of the grooves.
 
 `garden()` and `gif()` take one more optional argument, the view: `{ w, h, c }`. Without it, they make the same bytes as today.
@@ -47,29 +47,31 @@ The spike has working code: 16 lines added and 12 removed in `garden.js`. Its de
 |---|---|
 | Square and story sizes | The owner wants them. More sand leaves these mostly empty. They need a second layout, and the spike shows the river on top of stones there |
 | LinkedIn Page cover, 1512 x 256 | Someone needs it. It is less high than the garden, so it needs a second layout too |
+| GitHub social preview, 1280 x 640 | Someone asks. It is one more line in the list |
 | X header, 1500 x 500 | Its size is confirmed on X's own page. The research saw only a search summary |
 | Typing any width and height | Someone needs a size that is not in the list |
 | Sizes in the GitHub Action | Someone asks. GitHub shows the banner |
 | Video | A test shows that a GIF does not move in a LinkedIn post, and the owner wants it to |
-| Web Worker | The freeze in a phone browser is over 1 second |
+| Web Worker | The measurement in issue 01 shows a freeze over 1 second |
 
 ## Not known yet
 
 - **Is it sharper on LinkedIn?** LinkedIn may resize and compress the upload. Only an upload shows the result.
 - **Does a GIF move in a LinkedIn post?** No official page says so. The help page also gives a limit of "500 frames or 36,152,320 pixels". If that counts all 120 frames together, Post is over the limit at 1x (90,720,000). Banner fits at 1x (32,659,200) but not at 2x.
-- **What does the profile photo hide?** LinkedIn gives no numbers. The garden may need to move to the right.
+- **What does the profile photo hide?** LinkedIn gives no numbers. The largest claim, from a third party, is 568 x 264 at the bottom left. That would hide part of the largest stone group. The garden may need to move to the right.
 
-The owner's test upload answers these. Then this spec changes if it must.
+The owner's test upload answers these before any code. Then this spec changes if it must.
 
 ## Checks
 
-- Default GIFs from `garden.js` have the same bytes before and after: light and dark, moving and still.
-- `node test.mjs`: for each size at 1x and 2x, the GIF header has the exact pixels.
+- GIFs without a view have the same bytes before and after: default options, all objects on, checks in winter, and pixel sizes 2 and 4. Light and dark, moving and still.
+- `node test.mjs`: for each size at 1x, 2x, and 3x, the GIF header has the exact pixels.
 - Site test: LinkedIn cover turns the GIF buttons off, the file name is right, and a new size takes Share away.
 - Browser test: the saved PNG of LinkedIn cover at 2x is 3168 x 792.
 - Look at each size on a desktop and at 320 px wide, in three languages.
 
 ## Order
 
-1. [Draw any size](issues/01-draw-any-size.md)
-2. [Choose size and sharpness](issues/02-choose-size.md)
+1. The owner uploads the test files to LinkedIn: the cover at 1x and 2x, and the Banner and Post GIFs at 1x.
+2. [Draw any size](issues/01-draw-any-size.md)
+3. [Choose size and sharpness](issues/02-choose-size.md)
