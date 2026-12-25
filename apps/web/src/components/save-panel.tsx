@@ -97,9 +97,9 @@ export function SavePanel(props: Props) {
         {button('png', 'dark')}
       </div>
       {size.noGif && (
-        <p className="text-sm text-muted-foreground">
+        <output className="text-sm text-muted-foreground">
           <Trans>LinkedIn does not take a GIF as a cover.</Trans>
-        </p>
+        </output>
       )}
       <SaveStatus state={state} />
       {'file' in state && canShare(state.file) && (
@@ -179,11 +179,11 @@ function SharpnessRow(props: {
           </ToggleGroup>
         </div>
       )}
-      <p className="text-sm text-muted-foreground">
+      <output className="text-sm text-muted-foreground">
         <Trans>
           {width} × {height} pixels
         </Trans>
-      </p>
+      </output>
     </>
   );
 }

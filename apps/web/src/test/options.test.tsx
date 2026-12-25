@@ -83,6 +83,19 @@ test('a stone tells its repository', async () => {
   await screen.findByText(/one-repo-\d: 40 commits, made 10 months ago.*Go/);
 });
 
+test('a stone tells its repository in another picture size', async () => {
+  const { user } = await openGarden('/?u=one&o=size%3D150');
+  await user.selectOptions(
+    screen.getByLabelText('Picture size'),
+    'LinkedIn cover',
+  );
+  const canvas = await garden('one');
+  // 467 x 117 garden pixels of 3. The garden starts 93 and 4 garden pixels in.
+  canvas.getBoundingClientRect = () => new DOMRect(0, 0, 1401, 351);
+  fireEvent.pointerDown(canvas, { clientX: 95 + 279, clientY: 157 + 12 });
+  await screen.findByText(/one-repo-\d: 40 commits/);
+});
+
 test.each(['/en/', '/xx/'])('%s is not a page', async (address) => {
   fakeServer({});
   await openPage(address);

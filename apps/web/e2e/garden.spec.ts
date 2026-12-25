@@ -184,6 +184,32 @@ test('the saved files hold the garden on the screen', async ({ page }) => {
   expect(still.bytes.toString('latin1', 1, 4)).toBe('PNG');
   expect(still.bytes.readUInt32BE(16)).toBe(2800);
   expect(still.bytes.readUInt32BE(20)).toBe(700);
+  // Each garden pixel is 6 x 6 in the file. Read the middle of each one, and compare with the screen.
+  const same = await page
+    .locator('canvas')
+    .evaluate(async (canvas: HTMLCanvasElement, file) => {
+      const bytes = Uint8Array.from(atob(file), (c) => c.charCodeAt(0));
+      const picture = await createImageBitmap(new Blob([bytes]));
+      const copy = document.createElement('canvas');
+      copy.width = picture.width;
+      copy.height = picture.height;
+      const read = copy.getContext('2d')!;
+      read.drawImage(picture, 0, 0);
+      const inFile = read.getImageData(0, 0, copy.width, copy.height).data;
+      const onScreen = canvas
+        .getContext('2d')!
+        .getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let y = 0; y * 6 + 3 < copy.height; y++)
+        for (let x = 0; x * 6 + 3 < copy.width; x++)
+          for (let part = 0; part < 3; part++)
+            if (
+              inFile[((y * 6 + 3) * copy.width + x * 6 + 3) * 4 + part] !==
+              onScreen[(y * canvas.width + x) * 4 + part]
+            )
+              return `different at ${x}, ${y}`;
+      return 'same';
+    }, still.bytes.toString('base64'));
+  expect(same).toBe('same');
 });
 
 test('works with the keyboard and has no axe findings', async ({ page }) => {

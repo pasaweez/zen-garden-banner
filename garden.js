@@ -50,7 +50,8 @@ export function garden(u,o,size){
  const D=(x,y)=>{let best=1e9,bk=0;const gd=new Float64Array(ng).fill(1e9);
   if(empty){return[Math.hypot(x-310,y-175),0]}
   for(const s of S){const dx=x-s.x,dy=y-s.y,c=Math.cos(s.th),n=Math.sin(s.th),p=dx*c+dy*n,q=dy*c-dx*n,k=Math.hypot(p/s.a,q/s.b)||1e-6,l=Math.hypot(p/s.a/s.a,q/s.b/s.b)||1e-6;
-   const an=Math.atan2(q,p),d=(k<1?(k-1)*s.b:k*(k-1)/l)-s.m*(1+.22*Math.sin(3*an+s.x)+.13*Math.sin(5*an+s.y)),e=gd[s.g],h=Math.max(10-Math.abs(d-e),0)/10;gd[s.g]=Math.min(d,e)-h*h*2.5}
+   const far=k<1?(k-1)*s.b:k*(k-1)/l,e=gd[s.g];if(far-s.m*1.35>e+10)continue;// too far to change this group
+   const an=Math.atan2(q,p),d=far-s.m*(1+.22*Math.sin(3*an+s.x)+.13*Math.sin(5*an+s.y)),h=Math.max(10-Math.abs(d-e),0)/10;gd[s.g]=Math.min(d,e)-h*h*2.5}
   gd.forEach((d,k)=>{if(d<best){best=d;bk=k}});return[best,bk]};
  const tri=x=>Math.abs((x%1+1)%1*2-1);
  const line=(x,y)=>{const m=v=>((v%g)+g)%g<px;
@@ -112,6 +113,7 @@ function lzw(px,out){ // GIF LZW, 6-bit
 // scale: more output pixels for the same picture.
 export async function gif(u,o,theme,tick,frames=LOOP*FPS,size=BANNER,scale=1){const G=garden(u,o,size),s=view(o,size).c*scale,W=size.w*scale,H=size.h*scale,out=[],w16=v=>out.push(v&255,v>>8);
  out.push(...[...'GIF89a'].map(c=>c.charCodeAt(0)));w16(W);w16(H);out.push(0xF5,0,0);palette(theme,o).forEach(c=>out.push(...c));out.push(0x21,0xFF,11,...[...'NETSCAPE2.0'].map(c=>c.charCodeAt(0)),3,1,0,0,0);
+ if(tick)await tick(0);
  let prev=null;for(let f=0;f<frames;f++){const a=G.frame(f/FPS,theme==='dark');let x0=0,y0=0,x1=G.W-1,y1=G.H-1;
   if(prev){x0=G.W;y0=G.H;x1=y1=-1;for(let i=0;i<a.length;i++)if(a[i]!==prev[i]){const x=i%G.W,y=i/G.W|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)x0=y0=x1=y1=0}
   const w=Math.min(W,(x1+1)*s)-x0*s,h=Math.min(H,(y1+1)*s)-y0*s,b=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y0+(y/s|0))*G.W+x0+(x/s|0);b[y*w+x]=prev&&prev[i]===a[i]?T_CLEAR:a[i]}

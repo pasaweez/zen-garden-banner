@@ -38,6 +38,8 @@ for (const [text, hash] of Object.entries({ '': 'be009628c5f06b1e', [ALL]: '0e5e
   assert.equal(sum.digest('hex').slice(0, 16), hash, text);
 }
 
+assert.equal(createHash('sha256').update(await gif(full, DEF, 'dark', null, 3, { w: 1200, h: 630 }, 2)).digest('hex').slice(0, 16), '2719deca0fa0afe4');
+
 // other sizes: exact pixels, and the same garden in the middle
 for (const size of [{ w: 1400, h: 350 }, { w: 1200, h: 630 }]) for (const px of [2, 3, 4]) {
   for (const scale of [1, 2, 3]) {
