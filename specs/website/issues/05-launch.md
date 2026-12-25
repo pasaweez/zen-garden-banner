@@ -13,8 +13,8 @@ Needs 02, 03, and 04.
 
 Needs the preview and a yes from the owner.
 
-- A native speaker has checked the Japanese.
-- A real iPhone and a real Android phone each saved an animated GIF.
-- The privacy page has the owner's contact.
+- A native speaker has checked the Japanese. Skipped by the owner: Claude reviewed and corrected it. A native reader is welcome to open an issue.
+- A real iPhone and a real Android phone each saved an animated GIF. Done by the owner.
+- The privacy page has the owner's contact. Done: the owner chose GitHub issues.
 - Memory is measured under load and the limit is set from that number. Done: 83 MiB at most, so the limit stays at 128 MB. See [spikes/server-memory](../../../spikes/server-memory/README.md).
-- `NOINDEX` is off.
+- `NOINDEX` is off. Done.

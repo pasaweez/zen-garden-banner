@@ -13,11 +13,11 @@ msgstr "{label}には、コミットのある公開リポジトリがまだあ�
 
 #: src/components/status-line.tsx:48
 msgid "{label}: {stones, plural, one {# stone} other {# stones}}, active on {active, plural, one {# day} other {# days}} in the last year. Point at a stone, or tap it, to see its repository."
-msgstr "{label}: 石{stones, plural, other {#個}}、この一年の活動{active, plural, other {#日}}。石を指すかタップすると、リポジトリが見えます。"
+msgstr "{label}: 石{stones, plural, other {#個}}、この1年の活動日数 {active, plural, other {#日}}。石にカーソルを合わせるかタップすると、リポジトリの情報が表示されます。"
 
 #: src/components/status-line.tsx:64
 msgid "{name}: {commits, plural, one {# commit} other {# commits}}, made {born}, last push {push}, {lang}"
-msgstr "{name}: {commits, plural, other {#コミット}}、作成 {born}、最後のプッシュ {push}、{lang}"
+msgstr "{name}: {commits, plural, other {#コミット}}、作成 {born}、最終プッシュ {push}、{lang}"
 
 #: src/components/status-line.tsx:78
 msgid "A username has only letters, numbers, and single hyphens, up to 39."
@@ -70,7 +70,7 @@ msgstr "ダーク"
 
 #: src/components/how-to-read.tsx:29
 msgid "Days with activity in the last year"
-msgstr "この一年の活動日数"
+msgstr "この1年の活動日数"
 
 #: src/components/name-form.tsx:40
 msgid "Draw garden"
@@ -78,7 +78,7 @@ msgstr "庭を描く"
 
 #: src/components/save-panel.tsx:122
 msgid "Drawing {percent}"
-msgstr "描いています {percent}"
+msgstr "作成中 {percent}"
 
 #: src/lib/option-fields.ts:114
 msgid "Dry stream and bridge"
@@ -86,7 +86,7 @@ msgstr "枯流れと石橋"
 
 #: src/components/garden-sign.tsx:57
 msgid "Every stone is one of your repositories. Rake the sand, pick a season, then save it as a picture for any place you like."
-msgstr "石のひとつひとつが、あなたのリポジトリです。砂紋と季節を選んで、好きな場所で使える画像として保存できます。"
+msgstr "石のひとつひとつが、あなたのリポジトリです。砂紋と季節を選んで、どこでも使える画像として保存できます。"
 
 #: src/components/how-to-read.tsx:32
 msgid "Falling leaves"
@@ -94,7 +94,7 @@ msgstr "落ち葉"
 
 #: src/lib/option-fields.ts:26
 msgid "From profile"
-msgstr "プロフィールから"
+msgstr "プロフィール連動"
 
 #: src/components/garden-options.tsx:18
 msgid "Garden options"
@@ -159,7 +159,7 @@ msgstr "大"
 
 #: src/lib/option-fields.ts:136
 msgid "Leaves or snow"
-msgstr "葉や雪"
+msgstr "葉・雪の量"
 
 #: src/components/garden-tools.tsx:30
 msgid "Light"
@@ -167,7 +167,7 @@ msgstr "ライト"
 
 #: src/components/garden-tools.tsx:21
 msgid "Light or dark"
-msgstr "ライトかダーク"
+msgstr "ライト／ダークの切り替え"
 
 #: src/components/how-to-read.tsx:21
 msgid "Main language"
@@ -192,7 +192,7 @@ msgstr "石の最大数"
 
 #: src/components/garden-tools.tsx:38
 msgid "Move the stones"
-msgstr "石を並べ直す"
+msgstr "石を再配置"
 
 #: src/components/status-line.tsx:62
 msgid "no language"
@@ -212,11 +212,11 @@ msgstr "添景"
 
 #: src/components/profile-steps.tsx:35
 msgid "Open the Actions tab, pick \"Zen garden\", and press \"Run workflow\". After that it runs once a day. GitHub stops daily runs after 60 days with no activity in the repository. You can turn them on again in the same place."
-msgstr "Actionsタブで「Zen garden」を選び、「Run workflow」を押します。そのあとは1日1回動きます。リポジトリに60日間動きがないと、GitHubが毎日の実行を止めます。同じ場所で再開できます。"
+msgstr "Actionsタブで「Zen garden」を選び、「Run workflow」を押します。以降は1日1回、自動で実行されます。リポジトリで60日間活動がないと、GitHubが定期実行を停止します。同じ画面から再開できます。"
 
 #: src/components/garden-tools.tsx:57
 msgid "Pause"
-msgstr "停止"
+msgstr "一時停止"
 
 #: src/lib/option-fields.ts:37
 msgid "Peaked waves (kataonami)"
@@ -279,7 +279,7 @@ msgstr "最近プッシュしたリポジトリ"
 
 #: src/components/garden-options.tsx:50
 msgid "Reset options"
-msgstr "設定を戻す"
+msgstr "設定をリセット"
 
 #: src/lib/option-fields.ts:46
 msgid "Rings at stones"
@@ -324,7 +324,7 @@ msgstr "季節"
 
 #: src/components/profile-steps.tsx:89
 msgid "Select the text and copy it"
-msgstr "文字を選択してコピーしてください"
+msgstr "テキストを選択してコピーしてください"
 
 #: src/components/save-panel.tsx:84
 msgid "Share"
@@ -389,11 +389,11 @@ msgstr "GitHubから受け取ったデータは、最長1時間サーバーの�
 
 #: src/components/save-panel.tsx:128
 msgid "The browser did not share the file. You can find it in your downloads."
-msgstr "ブラウザで共有できませんでした。ファイルはダウンロードにあります。"
+msgstr "ブラウザで共有できませんでした。ファイルはダウンロード先に保存されています。"
 
 #: src/components/save-panel.tsx:125
 msgid "The picture could not be made. Try again."
-msgstr "画像を作れませんでした。もう一度お試しください。"
+msgstr "画像を作成できませんでした。もう一度お試しください。"
 
 #: src/components/status-line.tsx:95
 msgid "The server did not answer. Try again."
@@ -425,23 +425,23 @@ msgstr "うねり"
 
 #: src/components/privacy-page.tsx:45
 msgid "What stays on your device"
-msgstr "端末の中で行うこと"
+msgstr "端末の中だけで処理するもの"
 
 #: src/components/privacy-page.tsx:19
 msgid "What the site reads"
-msgstr "読み取る情報"
+msgstr "取得する情報"
 
 #: src/lib/page-meta.ts:14
 msgid "What this site reads, how long it keeps it, and how to ask for removal."
-msgstr "このサイトが読み取る情報、保存する期間、削除の依頼方法。"
+msgstr "このサイトが取得する情報、保存する期間、削除の依頼方法。"
 
 #: src/components/privacy-page.tsx:22
 msgid "When someone types a GitHub username, the site reads the public data of that profile from GitHub: the name, the age of the account, the days with activity, and for each public repository its name, stars, commits, dates, and main language."
-msgstr "GitHubのユーザー名が入力されると、そのプロフィールの公開データをGitHubから読み取ります。名前、アカウントの古さ、活動した日、そして公開リポジトリごとの名前、スター数、コミット数、日付、主な言語です。"
+msgstr "GitHubのユーザー名が入力されると、そのプロフィールの公開データをGitHubから取得します。名前、アカウントの作成時期、活動した日、そして公開リポジトリごとの名前、スター数、コミット数、日付、主な言語です。"
 
 #: src/components/privacy-page.tsx:57
 msgid "Who else is involved"
-msgstr "ほかに関わる事業者"
+msgstr "外部サービス"
 
 #: src/lib/option-fields.ts:130
 msgid "Winter"
@@ -453,11 +453,11 @@ msgstr "ワークフローの内容"
 
 #: src/components/status-line.tsx:89
 msgid "You asked many times. Try again {wait}."
-msgstr "回数が多すぎます。{wait}にもう一度お試しください。"
+msgstr "リクエストが多すぎます。{wait}にもう一度お試しください。"
 
 #: src/components/privacy-page.tsx:48
 msgid "Your browser draws the garden and makes the pictures. They are not sent to the server. The site sets no cookies of its own and counts no visits."
-msgstr "庭を描くのも画像を作るのも、あなたのブラウザです。サーバーには送りません。このサイト自身はCookieを使わず、アクセス数も数えません。"
+msgstr "庭を描くのも画像を作るのも、あなたのブラウザです。サーバーには送りません。このサイト自身はCookieを使わず、アクセス数の計測も行いません。"
 
 #: src/components/drawn-garden.tsx:63
 #: src/components/garden-sign.tsx:54
