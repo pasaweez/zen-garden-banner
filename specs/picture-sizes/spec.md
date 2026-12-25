@@ -56,6 +56,7 @@ The spike has working code: 16 lines added and 12 removed in `garden.js`. Its de
 
 ## Not known yet
 
+- **What does "clearer" mean to the owner?** This plan reads it as the same art with hard edges. It could also mean smaller garden pixels, for finer detail. "Pixel size: Small" does that today. Anything finer changes the style ([comparison](../../spikes/picture-sizes/sheet-sharpness.png)).
 - **Is it sharper on LinkedIn?** LinkedIn may resize and compress the upload. Only an upload shows the result.
 - **Does a GIF move in a LinkedIn post?** No official page says so. The help page also gives a limit of "500 frames or 36,152,320 pixels". If that counts all 120 frames together, Post is over the limit at 1x (90,720,000). Banner fits at 1x (32,659,200) but not at 2x.
 - **What does the profile photo hide?** LinkedIn gives no numbers. The largest claim, from a third party, is 568 x 264 at the bottom left. That would hide part of the largest stone group. The garden may need to move to the right.

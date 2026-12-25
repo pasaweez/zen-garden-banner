@@ -1,12 +1,12 @@
 # Spike: other picture sizes and sharper files
 
-Throwaway code. It feeds a plan. It is not the feature. The tracked files are not changed.
+This throwaway code answers one question for the [plan](../../specs/picture-sizes/spec.md): how can the renderer make other picture sizes and sharper files? It does not change the app.
 
 Look at `sheet-layout.png` (A beside B) and `sheet-sharpness.png`. Full-size renders are in `out/`.
 
 ## Result in short
 
-- Default size and scale give **byte-identical GIFs: true**. 40 cases: light and dark, 120 and 1 frames at default options; plus 12 and 1 frames with all objects on, `rake=check` in winter, `px=2` and `px=4`. Two profiles each.
+- Default size and scale give the same GIF bytes as before, in 40 cases: light and dark, 120 and 1 frames at default options; plus 12 and 1 frames with all objects on, `rake=check` in winter, `px=2` and `px=4`. Two profiles each.
 - A cropped size works as a GIF: `{w:1201,h:629,c:4}` gives a 1201x629 header, 120 images, no rectangle outside the picture, and frame 0 (decoded with `sips`) looks like the PNG render (`out/crop-frame0.png`, `node "$D/crop.mjs"`).
 - A ("extend") keeps the garden as it is and adds sand. The centre matches today's picture cell for cell (0 mismatches of 30,240, without leaves and frame, at 1584x648 and 1080x1080).
 - B ("lay out again") spreads the objects over the new canvas. It also lets the art be bigger.
@@ -39,7 +39,7 @@ In A, `c` must be a whole number and the 840x324 garden must fit. So on a 1080 w
 
 **A, good**
 - The garden is the same one the person already knows. Same places, same shape.
-- No seam. Sand, river and leaves simply continue.
+- No seam. Sand, river, and leaves continue to the edges.
 - Less code, and nothing to tune per size.
 
 **A, bad**
