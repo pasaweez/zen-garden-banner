@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { fakeServer, found, garden, openPage } from './open-page.tsx';
 
@@ -55,6 +55,20 @@ test('the share sheet gets the file, and a change of the garden takes the button
     'zen-garden-one-dark.png',
   );
   await user.click(screen.getByRole('button', { name: 'Move the stones' }));
+  expect(screen.queryByRole('button', { name: 'Share' })).toBeNull();
+});
+
+test('a garden changed while its file is made is not offered to share', async () => {
+  shareSheet(true);
+  let finish: BlobCallback = () => {};
+  vi.mocked(HTMLCanvasElement.prototype.toBlob).mockImplementation(
+    (done) => (finish = done),
+  );
+  const { user } = await openGarden();
+  await user.click(screen.getByRole('button', { name: 'PNG, dark' }));
+  await user.click(screen.getByRole('button', { name: 'Move the stones' }));
+  await act(async () => finish(new Blob(['png'])));
+  expect(HTMLAnchorElement.prototype.click).toHaveBeenCalled();
   expect(screen.queryByRole('button', { name: 'Share' })).toBeNull();
 });
 

@@ -6,6 +6,7 @@
 !garden.js
 !profile.mjs
 !server.mjs
+!cache.mjs
 !limits.mjs
 !apps
 **/node_modules

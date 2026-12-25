@@ -28,8 +28,13 @@ export function visitorKey(header, socketAddress = '') {
   return groups.slice(0, 4).join(':') + '::/64';
 }
 
+// One home or phone gets a /64, but one customer can hold a whole /48 of them.
+const networkOf = (key) =>
+  key.endsWith('::/64') ? key.split(':').slice(0, 3).join(':') : undefined;
+
 export function createLimits({ maxVisitors = 10_000 } = {}) {
   const visitors = new Map();
+  const networks = new Map();
   let everyone = [];
   let running = 0;
   let sweptAt = -Infinity;
@@ -37,11 +42,13 @@ export function createLimits({ maxVisitors = 10_000 } = {}) {
   function sweep(now) {
     sweptAt = now;
     everyone = everyone.filter((t) => t > now - HOUR);
-    for (const [key, v] of visitors) {
-      v.requests = v.requests.filter((t) => t > now - MINUTE);
-      v.lookups = v.lookups.filter((t) => t > now - HOUR);
-      if (!v.requests.length && !v.lookups.length && !v.running) {
-        visitors.delete(key);
+    for (const table of [visitors, networks]) {
+      for (const [key, v] of table) {
+        v.requests = v.requests.filter((t) => t > now - MINUTE);
+        v.lookups = v.lookups.filter((t) => t > now - HOUR);
+        if (!v.requests.length && !v.lookups.length && !v.running) {
+          table.delete(key);
+        }
       }
     }
   }
@@ -56,6 +63,9 @@ export function createLimits({ maxVisitors = 10_000 } = {}) {
 
     // One API request. Returns a refusal, or null and counts it.
     request(key, now) {
+      const network = networks.get(networkOf(key));
+      const crowded = network && wait(network.requests, 600, MINUTE, now);
+      if (crowded) return refuse('rate_limited', crowded);
       let v = visitors.get(key);
       if (!v) {
         // When the table is full, a new visitor is turned away. Dropping an
@@ -69,6 +79,13 @@ export function createLimits({ maxVisitors = 10_000 } = {}) {
       if (seconds) return refuse('rate_limited', seconds);
       v.requests = v.requests.filter((t) => t > now - MINUTE);
       v.requests.push(now);
+      const id = networkOf(key);
+      if (id) {
+        const n = network ?? { requests: [], lookups: [], running: 0 };
+        n.requests = n.requests.filter((t) => t > now - MINUTE);
+        n.requests.push(now);
+        networks.set(id, n);
+      }
       return null;
     },
 
@@ -76,10 +93,13 @@ export function createLimits({ maxVisitors = 10_000 } = {}) {
     // Otherwise call done() when the lookup ends.
     lookup(key, now) {
       const v = visitors.get(key);
+      const network = networks.get(networkOf(key));
       const own = Math.max(
         wait(v.lookups, 10, MINUTE, now),
         wait(v.lookups, 60, HOUR, now),
         v.running >= 2 ? 1 : 0,
+        network ? wait(network.lookups, 300, HOUR, now) : 0,
+        network?.running >= 3 ? 1 : 0,
       );
       if (own) return refuse('rate_limited', own);
       const all = Math.max(
@@ -91,11 +111,17 @@ export function createLimits({ maxVisitors = 10_000 } = {}) {
       v.lookups.push(now);
       everyone = everyone.filter((t) => t > now - HOUR);
       everyone.push(now);
+      if (network) {
+        network.lookups = network.lookups.filter((t) => t > now - HOUR);
+        network.lookups.push(now);
+        network.running++;
+      }
       v.running++;
       running++;
       return {
         done() {
           v.running--;
+          if (network) network.running--;
           running--;
         },
       };

@@ -55,7 +55,7 @@ describe.skipIf(!built)('built files', () => {
 
   test('beside the pages, all files are in /assets/, and each link leads to one', () => {
     const top = readdirSync(DIST).filter((name) => name.includes('.'));
-    expect(top).toEqual(['index.html']);
+    expect(top.toSorted()).toEqual(['404.html', 'index.html']);
     for (const [path] of PAGES)
       for (const [, file] of read(path).matchAll(/"(\/assets\/[^"]+)"/g))
         expect(existsSync(DIST + file), file).toBe(true);

@@ -72,6 +72,18 @@ const manifest: Manifest = JSON.parse(
 rmSync('dist/.vite', { recursive: true });
 const template = readFileSync('dist/index.html', 'utf8');
 const assets = await saveAssets();
+const withAssets = (html: string) =>
+  [...assets].reduce((text, [from, to]) => text.replaceAll(from, to), html);
+
+// The server sends this for an unknown address. The script draws the page.
+writeFileSync(
+  'dist/404.html',
+  withAssets(
+    template
+      .replace('<!--head-->', '<title>Zen garden banner</title>')
+      .replace('<!--app-->', ''),
+  ),
+);
 
 for (const locale of LOCALES) {
   for (const page of PAGES) {
@@ -93,12 +105,11 @@ for (const locale of LOCALES) {
         (link) => !template.includes(link.slice(link.indexOf('href'), -1)),
       ),
     ].join('\n    ');
-    let html = template
+    const html = template
       .replace('lang="en"', `lang="${locale}"`)
       .replace('<!--head-->', () => head)
       .replace('<!--app-->', () => body);
-    for (const [from, to] of assets) html = html.replaceAll(from, to);
     mkdirSync(`dist${path}`, { recursive: true });
-    writeFileSync(`dist${path}index.html`, html);
+    writeFileSync(`dist${path}index.html`, withAssets(html));
   }
 }

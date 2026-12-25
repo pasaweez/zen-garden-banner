@@ -19,9 +19,9 @@
     "test": "node test.mjs && node --test server.test.mjs && pnpm --filter @zen/web test",
     "test:e2e": "pnpm --filter @zen/web test:e2e",
     "typecheck": "pnpm --filter @zen/web typecheck",
-    "lint": "oxlint apps server.mjs limits.mjs server.test.mjs",
-    "format": "prettier --write apps server.mjs limits.mjs server.test.mjs .github",
-    "format:check": "prettier --check apps server.mjs limits.mjs server.test.mjs .github",
+    "lint": "oxlint apps server.mjs cache.mjs limits.mjs server.test.mjs",
+    "format": "prettier --write apps server.mjs cache.mjs limits.mjs server.test.mjs .github",
+    "format:check": "prettier --check apps server.mjs cache.mjs limits.mjs server.test.mjs .github",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
   },
   "devDependencies": {

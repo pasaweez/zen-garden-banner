@@ -12,7 +12,7 @@ const repo = (name, stargazerCount, totalCount, born, pushed, language) => ({
   defaultBranchRef: { target: { history: { totalCount } } },
 });
 const nodes = [
-  repo('stone-path', 12, 420, 1500, 3, 'TypeScript'),
+  repo('stone-path-'.repeat(9) + 'end', 12, 420, 1500, 3, 'TypeScript'),
   repo('moss', 4, 90, 700, 40, 'TypeScript'),
   repo('lantern', 1, 1300, 2400, 200, 'Go'),
   repo('rake', 0, 25, 90, 1, 'Python'),

@@ -28,11 +28,13 @@ export class Stopped extends Error {
 function stopSeconds(r, j, now) {
   const retryAfter = r.headers.get('retry-after');
   const empty = r.headers.get('x-ratelimit-remaining') === '0';
-  const limited = j.errors?.some(e => e.type === 'RATE_LIMITED');
+  // GitHub names its limit in more than one way, also with status 200.
+  const limited = /rate limit/i.test(j.message)
+    || j.errors?.some(e => /^RATE_LIMIT(ED)?$/.test(e.type) || /rate limit/i.test(e.message));
   // A 403 is also how GitHub refuses a bad token, so it needs a sign of a limit.
   const stop = r.status === 429
     || (r.status === 200 && limited)
-    || (r.status === 403 && (retryAfter !== null || empty || limited || /rate limit/i.test(j.message)));
+    || (r.status === 403 && (retryAfter !== null || empty || limited));
   if (!stop) return 0;
   if (Number(retryAfter) > 0) return Math.ceil(Number(retryAfter));
   const reset = Math.ceil(Number(r.headers.get('x-ratelimit-reset')) - now / 1000);

@@ -5,11 +5,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { createCache } from './cache.mjs';
 import { createLimits, visitorKey } from './limits.mjs';
 import { NotFound, readProfile, Stopped, validName } from './profile.mjs';
 
 const HOUR = 3_600_000;
-const CACHE_SIZE = 1000;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -83,9 +83,11 @@ export function createApp({
   noindex = false,
 } = {}) {
   const files = readSite(dist);
+  const notFoundPage = files.get('/404.html');
+  files.delete('/404.html');
   const blockedNames = new Set(blocked.map((n) => n.trim().toLowerCase()));
   const limits = createLimits();
-  const cache = new Map();
+  const cache = createCache({ size: 1000, ttl: HOUR });
   const running = new Map();
   let stoppedUntil = 0;
 
@@ -97,12 +99,6 @@ export function createApp({
     body: { code, retryAfter },
   });
 
-  function remember(key, answer) {
-    cache.delete(key);
-    cache.set(key, { at: now(), answer });
-    if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value);
-  }
-
   async function fetchGarden(name, key) {
     try {
       const profile = await readProfile(name, token, {
@@ -110,12 +106,12 @@ export function createApp({
         now,
       });
       const answer = { status: 200, body: profile };
-      remember(key, answer);
+      cache.set(key, answer, now());
       return answer;
     } catch (e) {
       if (e instanceof NotFound) {
         const answer = failure(404, 'not_found');
-        remember(key, answer);
+        cache.set(key, answer, now());
         return answer;
       }
       if (e instanceof Stopped) {
@@ -127,17 +123,19 @@ export function createApp({
   }
 
   async function garden(query, visitor) {
+    const name = new URLSearchParams(query).get('u') ?? '';
+    const key = name.toLowerCase();
+    const hit = cache.get(key, now());
     const tooMany = limits.request(visitor, now());
+    // A flood of new visitors must not stop names that cost nothing.
+    if (tooMany?.code === 'busy' && hit && !blockedNames.has(key)) return hit;
     if (tooMany) {
       const status = tooMany.code === 'busy' ? 503 : 429;
       return failure(status, tooMany.code, tooMany.retryAfter);
     }
-    const name = new URLSearchParams(query).get('u') ?? '';
     if (!validName(name)) return failure(400, 'bad_name');
-    const key = name.toLowerCase();
     if (blockedNames.has(key)) return failure(404, 'not_found');
-    const hit = cache.get(key);
-    if (hit && now() - hit.at < HOUR) return hit.answer;
+    if (hit) return hit;
     if (running.has(key)) return running.get(key);
     if (now() < stoppedUntil) {
       return failure(503, 'busy', Math.ceil((stoppedUntil - now()) / 1000));
@@ -208,8 +206,7 @@ export function createApp({
       return record(status, body.code);
     }
 
-    const file = files.get(path);
-    if (file) {
+    const sendFile = (status, file) => {
       const headers = {
         'content-type': file.type,
         'cache-control': file.cache,
@@ -222,12 +219,17 @@ export function createApp({
           body = file.gzip;
         }
       }
-      send(req, res, 200, headers, body);
-      return record(200);
-    }
+      send(req, res, status, headers, body);
+      record(status);
+    };
+    const file = files.get(path);
+    if (file) return sendFile(200, file);
     // Only a page that exists, so this cannot send anyone to another site.
     if (files.has(`${path}/`)) {
       return plain(req, res, 301, '', { location: `${path}/${query}` });
+    }
+    if (notFoundPage && !/^\/(assets|api)\//.test(path)) {
+      return sendFile(404, notFoundPage);
     }
     plain(req, res, 404, 'Not found');
   }
@@ -251,9 +253,7 @@ export function createApp({
 
   const sweep = setInterval(() => {
     limits.sweep(now());
-    for (const [key, { at }] of cache) {
-      if (now() - at >= HOUR) cache.delete(key);
-    }
+    cache.sweep(now());
   }, 60_000).unref();
   server.on('close', () => clearInterval(sweep));
   return server;

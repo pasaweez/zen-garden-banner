@@ -34,6 +34,7 @@ beforeEach(() => {
     done(new Blob(['png'], { type: 'image/png' })),
   );
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  Element.prototype.scrollIntoView = () => {};
   URL.createObjectURL = () => 'blob:test';
   URL.revokeObjectURL = () => {};
 });

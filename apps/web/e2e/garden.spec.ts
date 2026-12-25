@@ -37,6 +37,13 @@ const picture = (page: Page) =>
 const garden = (page: Page, name: string) =>
   page.getByRole('img', { name: `Zen garden of ${name}` });
 
+const overflow = (page: Page) =>
+  page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+
 async function draw(page: Page, name: string) {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'GitHub username' }).fill(name);
@@ -81,14 +88,21 @@ test('the garden fits the window and stays in every language', async ({
     await expect(first).toBeInViewport({ ratio: 1 });
     await expect(page.locator('canvas')).toBeInViewport({ ratio: 1 });
     expect(await picture(page)).toBe(before);
-    expect(
-      await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
-      ),
-    ).toBe(0);
+    expect(await overflow(page)).toBe(0);
   }
+
+  // The first stone has a very long name.
+  await page.getByRole('link', { name: 'EN', exact: true }).click();
+  const canvas = garden(page, 'stone-friend');
+  const box = (await canvas.boundingBox())!;
+  const message = page.getByText(/^stone-path-.*420 commits/);
+  for (let x = 0.02; x < 1 && !(await message.isVisible()); x += 0.03)
+    for (let y = 0.1; y < 1 && !(await message.isVisible()); y += 0.1)
+      await canvas.hover({
+        position: { x: box.width * x, y: box.height * y },
+      });
+  await expect(message).toBeVisible();
+  expect(await overflow(page)).toBe(0);
 
   const scrollDown = () => page.evaluate(() => scrollTo(0, 400));
   await scrollDown();

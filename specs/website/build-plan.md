@@ -46,7 +46,7 @@ Settings: `GITHUB_TOKEN`, `HOST` (127.0.0.1), `PORT` (4810), `STATIC_DIR`, `BLOC
 
 | Builder | Files |
 |---|---|
-| Server | `server.mjs`, `limits.mjs`, `profile.mjs`, `server.test.mjs` |
+| Server | `server.mjs`, `cache.mjs`, `limits.mjs`, `profile.mjs`, `server.test.mjs` |
 | Site | `apps/web/`, then the browser tests, the image, and CI |
 
 The workspace files and this contract come first, in one commit.
@@ -87,7 +87,7 @@ Rules:
 
 ## Launch
 
-1. CI has read-only rights. Only the job that runs our own Action may write to the repository, and it installs no packages. Only the publish job on `main` may write packages. It pushes the same image that the browser tests used.
+1. CI has read-only rights. Only the job that runs our own Action may write to the repository, and it installs no packages. Only the publish job on `main` may write packages. It pushes the image from the build job. The browser tests run npm code, so they get a copy.
 2. The host pins the image by digest. The container has a read-only disk, no extra rights, a normal user, no open port, and a memory limit.
 3. The tunnel and DNS get one new name. The old rules are saved first.
 4. The site goes up with `NOINDEX=1` first, for the owner to check. `noindex` goes away after the owner says yes. A native check of the Japanese and a test on real phones come before that.

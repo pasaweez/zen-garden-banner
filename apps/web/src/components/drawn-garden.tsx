@@ -35,7 +35,7 @@ export function DrawnGarden(props: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const { label } = profile;
 
-  useEffect(() => setStone(undefined), [profile, options]);
+  useEffect(() => setStone(undefined), [profile, options, reading, failure]);
 
   // The sign with the pressed button is gone. Without this, the keyboard starts over.
   useEffect(() => {
@@ -58,7 +58,7 @@ export function DrawnGarden(props: Props) {
           onStone={setStone}
         />
       </div>
-      <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-1 px-4 pt-3 md:px-6">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-12 gap-y-1 px-4 pt-3 md:px-6">
         <h1 className="sr-only">
           <Trans>Your GitHub, as a zen garden</Trans>
         </h1>
@@ -71,7 +71,7 @@ export function DrawnGarden(props: Props) {
             running={running}
             onRunning={props.onRunning}
             onMove={() =>
-              props.onChange({ ...options, salt: options.salt + 1 })
+              props.onChange({ ...options, salt: (options.salt + 1) % 1e6 })
             }
           />
         </div>
@@ -80,7 +80,7 @@ export function DrawnGarden(props: Props) {
           {...{ reading, failure, profile, stone }}
           className="min-h-12 text-sm md:min-h-6"
         />
-        <div className="grid gap-x-12 gap-y-6 pb-2 md:grid-cols-[minmax(0,1fr)_17.5rem]">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-6 pb-2 md:grid-cols-[minmax(0,1fr)_17.5rem]">
           <GardenOptions
             options={options}
             onPreview={props.onPreview}

@@ -1,5 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Options } from '@/lib/garden';
 import { readmeText, workflowText } from '@/lib/snippets';
@@ -8,8 +8,11 @@ type Props = { id: string; name: string; options: Options };
 
 export function ProfileSteps({ id, name, options }: Props) {
   const { t } = useLingui();
+  const section = useRef<HTMLElement>(null);
+  // The steps open below the window on most screens.
+  useEffect(() => section.current?.scrollIntoView(), []);
   return (
-    <section id={id} className="mt-4 border-t pt-6">
+    <section ref={section} id={id} className="mt-4 border-t pt-6">
       <h2 className="mb-3 text-lg">
         <Trans>Add to my GitHub profile</Trans>
       </h2>

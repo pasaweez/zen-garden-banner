@@ -46,7 +46,7 @@ const SAND: Field[] = [
     label: msg`Rings at stones`,
     choices: [
       ['auto', fromProfile],
-      ...['0', '2', '3', '4', '5', '6', '7', '9'].map(
+      ...['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].map(
         (count): [string, string] => [count, count],
       ),
     ],

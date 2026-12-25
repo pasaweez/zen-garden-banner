@@ -41,11 +41,11 @@ export function useProfile(u: string | undefined) {
   }
 
   useEffect(() => {
-    // Any answer still on its way belongs to the address before this one.
-    lastAsk.current++;
     setReading(undefined);
     setFailure(undefined);
     if (u && !profiles.has(nameKey(u))) void read(cleanName(u));
+    // An answer still on its way belongs to this address, not to the next one or another page.
+    return () => void lastAsk.current++;
     // Only a new address starts this. A new profile does not.
     // oxlint-disable-next-line react/exhaustive-deps
   }, [u]);

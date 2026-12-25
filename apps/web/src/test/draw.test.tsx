@@ -173,3 +173,44 @@ test('the garden moves by itself, but not with reduced motion on', async () => {
     vi.useRealTimers();
   }
 });
+
+test('options belong to their address: a new garden and the Back button bring no old ones', async () => {
+  fakeServer({ one: found('one'), two: found('two') });
+  const { user, history, address } = await openPage('/?u=one');
+  await garden('one');
+  const rake = () => screen.getByLabelText<HTMLSelectElement>('Rake pattern');
+  await user.selectOptions(rake(), 'ajiro');
+  await waitFor(() => expect(address()).toBe('/?u=one&o=rake%3Dajiro'));
+
+  act(() => history.push('/?u=two'));
+  await garden('two');
+  expect(rake().value).toBe('auto');
+  await user.selectOptions(rake(), 'wave');
+  await waitFor(() => expect(address()).toBe('/?u=two&o=rake%3Dwave'));
+  act(() => history.back());
+  await garden('one');
+  expect(rake().value).toBe('ajiro');
+});
+
+test('an answer that comes after the visitor left changes nothing', async () => {
+  let late: (response: Response) => void = () => {};
+  fakeServer({ slow: () => new Promise((done) => (late = done)) });
+  const { user, address } = await openPage();
+  await draw(user, 'slow');
+  await user.click(screen.getByRole('link', { name: 'Privacy' }));
+  await screen.findByText('What the site reads');
+  await act(async () => late(found('slow')()));
+  expect(address()).toBe('/privacy/');
+});
+
+test('a name typed while another one loads stays in the box', async () => {
+  let answer: (response: Response) => void = () => {};
+  fakeServer({ slow: () => new Promise((done) => (answer = done)) });
+  const { user } = await openPage();
+  await draw(user, 'slow');
+  await user.clear(nameBox());
+  await user.type(nameBox(), 'next');
+  await act(async () => answer(found('slow')()));
+  await garden('slow');
+  expect(nameBox().value).toBe('next');
+});

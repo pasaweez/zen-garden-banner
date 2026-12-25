@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { createCache } from './cache.mjs';
 import { createLimits, visitorKey } from './limits.mjs';
 import { createApp } from './server.mjs';
 
@@ -106,6 +107,28 @@ describe('limits', () => {
     assert.equal(limits.size, 0);
   });
 
+  test('one IPv6 /48 gets 300 lookups an hour and 3 running', () => {
+    const limits = createLimits();
+    const visitor = (i, site = 1) => `2001:db8:${site}:${i}::/64`;
+    for (let i = 0; i < 300; i++) {
+      assert.equal(ask(limits, visitor(i), i * 1000), null);
+    }
+    assert.equal(ask(limits, visitor(300), 300_000).code, 'rate_limited');
+    for (let i = 0; i < 3; i++) {
+      limits.request(visitor(i, 2), 300_000);
+      assert.equal(limits.lookup(visitor(i, 2), 300_000).code, undefined);
+    }
+    limits.request(visitor(3, 2), 300_000);
+    assert.equal(limits.lookup(visitor(3, 2), 300_000).code, 'rate_limited');
+    assert.equal(ask(limits, visitor(0, 3), 300_000), null);
+  });
+
+  test('one IPv6 /48 cannot fill the visitor table', () => {
+    const limits = createLimits();
+    for (let i = 0; i < 1000; i++) limits.request(`2001:db8:1:${i}::/64`, 0);
+    assert.equal(limits.size, 600);
+  });
+
   test('visitor key', () => {
     const cases = [
       ['203.0.113.7', '127.0.0.1', '203.0.113.7'],
@@ -123,6 +146,25 @@ describe('limits', () => {
     for (const [header, socket, key] of cases) {
       assert.equal(visitorKey(header, socket), key, `${header} ${socket}`);
     }
+  });
+});
+
+describe('cache', () => {
+  test('keeps the newest names, up to its size', () => {
+    const cache = createCache({ size: 2, ttl: HOUR });
+    for (const name of ['a', 'b', 'a', 'c']) cache.set(name, name, 0);
+    assert.equal(cache.get('b', 0), undefined);
+    assert.equal(cache.get('a', 0), 'a');
+    assert.equal(cache.size, 2);
+  });
+
+  test('a sweep removes old answers from memory', () => {
+    const cache = createCache({ size: 2, ttl: HOUR });
+    cache.set('a', 'a', 0);
+    cache.sweep(HOUR - 1);
+    assert.equal(cache.size, 1);
+    cache.sweep(HOUR);
+    assert.equal(cache.size, 0);
   });
 });
 
@@ -207,6 +249,7 @@ for (const [file, text] of [
   ['assets/app.js', 'console.log(1);'],
   ['assets/font.woff2', 'font'],
   ['robots.txt', 'User-agent: *'],
+  ['404.html', '<h1>404</h1>'],
 ]) {
   mkdirSync(join(dist, file, '..'), { recursive: true });
   writeFileSync(join(dist, file), text);
@@ -349,6 +392,20 @@ describe('api', () => {
   });
   for (const [title, status, body, headers, seconds] of [
     ['200 RATE_LIMITED', 200, limited, reset90(), 90],
+    [
+      '200 RATE_LIMIT',
+      200,
+      { errors: [{ type: 'RATE_LIMIT' }] },
+      reset90(),
+      90,
+    ],
+    [
+      '200 with a secondary limit',
+      200,
+      { message: 'You have exceeded a secondary rate limit.' },
+      {},
+      60,
+    ],
     ['403 with retry-after', 403, {}, { 'retry-after': '30' }, 30],
     ['403 with nothing left', 403, {}, reset90(), 90],
     ['429 with no time', 429, {}, {}, 60],
@@ -510,6 +567,7 @@ describe('site', () => {
       '/ja/',
       '/en/',
       '/index.html',
+      '/404.html',
       '/assets',
       '/assets/',
       '/TH',
@@ -528,6 +586,8 @@ describe('site', () => {
       const r = await app.get(path);
       assert.equal(r.status, 404, path);
       assert.equal(r.headers.location, undefined, path);
+      const file = path.startsWith('/assets/');
+      assert.equal(r.text, file ? 'Not found' : '<h1>404</h1>', path);
       common(r);
     }
   });

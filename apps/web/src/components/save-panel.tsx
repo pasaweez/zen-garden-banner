@@ -28,21 +28,24 @@ export function SavePanel(props: Props) {
   const [state, setState] = useState<State>({ step: 'idle' });
   const making = state.step === 'making';
   const isMaking = useRef(false);
+  const isOld = useRef(false);
 
-  // A file that is ready shows the garden from before a change, so it goes away.
+  // A file shows the garden from before a change, so Share must not offer it after one.
   useEffect(() => {
+    isOld.current = true;
     if (!isMaking.current) setState({ step: 'idle' });
   }, [profile, options]);
 
   async function save(format: Format, theme: Theme) {
     isMaking.current = true;
+    isOld.current = false;
     setState({ step: 'making', done: 0 });
     try {
       const file = await makeFile(format, { profile, options, theme }, (done) =>
         setState({ step: 'making', done }),
       );
       download(file);
-      setState({ step: 'ready', file });
+      setState(isOld.current ? { step: 'idle' } : { step: 'ready', file });
     } catch {
       setState({ step: 'failed' });
     }
@@ -115,7 +118,7 @@ function SaveStatus({ state }: { state: State }) {
   });
   const name = 'file' in state ? state.file.name : '';
   return (
-    <output className="text-sm break-words text-muted-foreground empty:hidden">
+    <output className="text-sm wrap-anywhere text-muted-foreground empty:hidden">
       {state.step === 'making' && <Trans>Drawing {percent}</Trans>}
       {state.step === 'ready' && <Trans>Saved {name}</Trans>}
       {state.step === 'failed' && (

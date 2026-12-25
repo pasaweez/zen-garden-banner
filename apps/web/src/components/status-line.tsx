@@ -14,11 +14,11 @@ type Props = {
 
 /** One line that says what happens now: reading, a problem, a stone, or the garden. */
 export function StatusLine({ id, className = '', ...now }: Props) {
-  const failed = now.failure && !now.reading;
+  const failed = now.failure && !now.reading && !now.stone;
   return (
     <output
       id={id}
-      className={`block ${failed ? 'text-destructive' : 'text-muted-foreground'} ${className}`}
+      className={`block wrap-anywhere ${failed ? 'text-destructive' : 'text-muted-foreground'} ${className}`}
     >
       <Message {...now} />
     </output>
@@ -32,8 +32,8 @@ function Message({
   stone,
 }: Omit<Props, 'id' | 'className'>) {
   if (name) return <Trans>Reading {name}</Trans>;
-  if (failure) return <FailureText failure={failure} />;
   if (stone) return <StoneText stone={stone} />;
+  if (failure) return <FailureText failure={failure} />;
   if (!profile) return null;
   const { label, active } = profile;
   const stones = profile.repos.length;
