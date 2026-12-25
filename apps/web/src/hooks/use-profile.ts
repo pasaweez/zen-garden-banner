@@ -1,7 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
-import { writeOptions } from '@/lib/address';
-import type { Options, Profile } from '@/lib/garden';
+import { readOptions, writeOptions } from '@/lib/address';
+import type { Profile } from '@/lib/garden';
 import { fetchProfile, type Failure } from '@/lib/profile-api';
 import { cleanName, nameKey } from '@/lib/username';
 
@@ -50,15 +50,16 @@ export function useProfile(u: string | undefined) {
     // oxlint-disable-next-line react/exhaustive-deps
   }, [u]);
 
-  async function draw(text: string, options: Options) {
+  async function draw(text: string) {
     const profile = await read(cleanName(text));
     if (!profile) return undefined;
     void navigate({
       to: './',
-      search: {
+      // The options may have changed while the name was loading.
+      search: ({ o }) => ({
         u: profile.label,
-        o: writeOptions({ ...options, salt: 0 }),
-      },
+        o: writeOptions({ ...readOptions(o), salt: 0 }),
+      }),
       replace: u !== undefined && nameKey(u) === nameKey(profile.label),
       resetScroll: false,
     });

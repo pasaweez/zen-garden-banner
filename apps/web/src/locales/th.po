@@ -17,7 +17,7 @@ msgstr "{label}: หิน {stones, plural, other {# ก้อน}} มีคว
 
 #: src/components/status-line.tsx:64
 msgid "{name}: {commits, plural, one {# commit} other {# commits}}, made {born}, last push {push}, {lang}"
-msgstr "{name}: {commits, plural, other {# commit}} สร้าง{born} push ล่าสุด{push} {lang}"
+msgstr "{name}: {commits, plural, other {# commit}} สร้างเมื่อ {born} push ล่าสุด {push} {lang}"
 
 #: src/components/status-line.tsx:78
 msgid "A username has only letters, numbers, and single hyphens, up to 39."
@@ -149,7 +149,7 @@ msgstr "วิธีอ่านสวน"
 msgid "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
 msgstr "ใน repo โปรไฟล์ <0>{name}/{name}</0> สร้างไฟล์ <1>.github/workflows/zen-garden.yml</1> แล้ววางข้อความนี้ ซึ่งมีตัวเลือกที่คุณตั้งไว้แล้ว"
 
-#: src/components/site-header.tsx:26
+#: src/components/site-header.tsx:27
 msgid "Language"
 msgstr "ภาษา"
 

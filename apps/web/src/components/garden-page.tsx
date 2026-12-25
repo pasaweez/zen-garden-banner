@@ -40,7 +40,7 @@ export function GardenPage({ address: { u, o } }: { address: Address }) {
   const form = {
     name,
     onName: setName,
-    onDraw: () => void draw(name, options),
+    onDraw: () => void draw(name),
     busy: reading !== undefined,
     invalid: failure !== undefined && reading === undefined,
   };

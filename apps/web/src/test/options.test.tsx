@@ -1,4 +1,10 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { expect, test } from 'vitest';
 import { fakeServer, found, garden, openPage } from './open-page.tsx';
 
@@ -6,10 +12,10 @@ const optionsIn = (address: string) =>
   new URLSearchParams(address.split('?')[1]).get('o');
 
 async function openGarden(address = '/?u=one') {
-  fakeServer({ one: found('one') });
+  const server = fakeServer({ one: found('one') });
   const page = await openPage(address);
   await garden('one');
-  return page;
+  return { ...page, server };
 }
 
 test('each kind of option changes the address and adds no step to Back', async () => {
@@ -41,16 +47,23 @@ test('each kind of option changes the address and adds no step to Back', async (
 });
 
 test('another language keeps the garden and its options', async () => {
-  const { user, address } = await openGarden('/?u=one&o=season%3Dwinter');
+  const { user, address, server } = await openGarden(
+    '/?u=one&o=season%3Dwinter',
+  );
   await user.click(screen.getByRole('link', { name: '日本語' }));
   await screen.findByRole('img', { name: 'oneの枯山水' });
   expect(address()).toBe('/ja/?u=one&o=season%3Dwinter');
   expect(document.documentElement.lang).toBe('ja');
+  const current = within(screen.getByRole('navigation'))
+    .getAllByRole('link')
+    .filter((link) => link.hasAttribute('aria-current'));
+  expect(current.map((link) => link.textContent)).toEqual(['日本語']);
   await waitFor(() => expect(document.title).toContain('枯山水'));
 
   await user.click(screen.getByRole('link', { name: 'EN' }));
   await garden('one');
   expect(address()).toBe('/?u=one&o=season%3Dwinter');
+  expect(server).toHaveBeenCalledTimes(1);
 });
 
 test('the dark side of the switch makes the page dark', async () => {

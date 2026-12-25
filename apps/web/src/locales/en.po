@@ -149,7 +149,7 @@ msgstr "How to read a garden"
 msgid "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
 msgstr "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
 
-#: src/components/site-header.tsx:26
+#: src/components/site-header.tsx:27
 msgid "Language"
 msgstr "Language"
 

@@ -149,7 +149,7 @@ msgstr "庭の読み方"
 msgid "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
 msgstr "プロフィール用リポジトリ <0>{name}/{name}</0> に <1>.github/workflows/zen-garden.yml</1> を作り、次の内容を貼り付けます。選んだ設定も入っています。"
 
-#: src/components/site-header.tsx:26
+#: src/components/site-header.tsx:27
 msgid "Language"
 msgstr "言語"
 

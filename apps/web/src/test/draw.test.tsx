@@ -91,6 +91,21 @@ test('a late answer does not replace a newer garden', async () => {
   expect(address()).toBe('/?u=quick');
 });
 
+test('options changed while a name loads are kept, in the same language', async () => {
+  let answer: (response: Response) => void = () => {};
+  fakeServer({
+    first: found('first'),
+    second: () => new Promise((done) => (answer = done)),
+  });
+  const { user, address } = await openPage('/th/?u=first');
+  await screen.findByRole('img', { name: 'สวนเซนของ first' });
+  await draw(user, 'second');
+  await user.selectOptions(screen.getByLabelText('ลายคราด'), 'ajiro');
+  await act(async () => answer(found('second')()));
+  await screen.findByRole('img', { name: 'สวนเซนของ second' });
+  await waitFor(() => expect(address()).toBe('/th/?u=second&o=rake%3Dajiro'));
+});
+
 test('a shared link opens with a loading line, not the sign, and keeps its options', async () => {
   const server = fakeServer({ '123': found('123') });
   const { address } = await openPage('/?u=123&o=season%3Dautumn');

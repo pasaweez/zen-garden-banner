@@ -16,6 +16,7 @@ export function SiteHeader({ page }: { page: Page }) {
       <Link
         to="/{-$locale}/"
         params={{ locale: localeParam(i18n.locale) }}
+        activeOptions={{ exact: true, includeSearch: false }}
         className="flex min-h-11 items-center gap-2.5 font-semibold"
       >
         <RippleMark />
@@ -33,9 +34,8 @@ export function SiteHeader({ page }: { page: Page }) {
             resetScroll={false}
             lang={locale}
             hrefLang={locale}
-            activeProps={{ 'aria-current': undefined }}
+            activeOptions={{ exact: true, includeSearch: false }}
             data-current={locale === i18n.locale || undefined}
-            aria-current={locale === i18n.locale ? 'true' : undefined}
             className="flex min-h-11 min-w-11 items-center justify-center border-b-2 border-transparent px-2.5 text-muted-foreground hover:text-foreground data-current:border-primary data-current:text-foreground"
           >
             {NAMES[locale]}
