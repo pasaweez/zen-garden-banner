@@ -115,10 +115,15 @@
   }
 }
 
+/* Width / height of the picture. drawn-garden.tsx changes it with the chosen size. */
+:root {
+  --garden-shape: 840 / 324;
+}
+
 /* The garden after drawing: whole, centered, and at most 60 % of the window high. */
 @utility garden-frame {
-  width: min(100%, calc(60svh * 840 / 324));
-  aspect-ratio: 840 / 324;
+  width: min(100%, calc(60svh * var(--garden-shape)));
+  aspect-ratio: var(--garden-shape);
   margin-inline: auto;
 }
 
@@ -134,7 +139,7 @@
 /* A control that gets the focus must not hide under the garden. */
 html:has(.garden-stage) {
   @media (min-height: 500px) {
-    scroll-padding-top: calc(min(60svh, 100vw * 324 / 840) + 1rem);
+    scroll-padding-top: calc(min(60svh, 100vw / (var(--garden-shape))) + 1rem);
   }
 }
 

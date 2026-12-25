@@ -19,12 +19,16 @@ msgstr "{label}: 石{stones, plural, other {#個}}、この1年の活動日数 {
 msgid "{name}: {commits, plural, one {# commit} other {# commits}}, made {born}, last push {push}, {lang}"
 msgstr "{name}: {commits, plural, other {#コミット}}、作成 {born}、最終プッシュ {push}、{lang}"
 
+#: src/components/save-panel.tsx:183
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} ピクセル"
+
 #: src/components/status-line.tsx:78
 msgid "A username has only letters, numbers, and single hyphens, up to 39."
 msgstr "ユーザー名に使えるのは英数字と、連続しないハイフンだけです。39文字までです。"
 
 #: src/components/profile-steps.tsx:17
-#: src/components/save-panel.tsx:93
+#: src/components/save-panel.tsx:116
 msgid "Add to my GitHub profile"
 msgstr "GitHubプロフィールに追加"
 
@@ -43,6 +47,10 @@ msgstr "見本の庭"
 #: src/lib/option-fields.ts:129
 msgid "Autumn"
 msgstr "秋"
+
+#: src/lib/picture-size.ts:15
+msgid "Banner"
+msgstr "バナー"
 
 #: src/lib/option-fields.ts:40
 msgid "Checks (ichimatsu)"
@@ -76,7 +84,7 @@ msgstr "この1年の活動日数"
 msgid "Draw garden"
 msgstr "庭を描く"
 
-#: src/components/save-panel.tsx:122
+#: src/components/save-panel.tsx:214
 msgid "Drawing {percent}"
 msgstr "作成中 {percent}"
 
@@ -100,11 +108,11 @@ msgstr "プロフィール連動"
 msgid "Garden options"
 msgstr "庭の設定"
 
-#: src/components/save-panel.tsx:104
+#: src/components/save-panel.tsx:196
 msgid "GIF, dark"
 msgstr "GIF ダーク"
 
-#: src/components/save-panel.tsx:102
+#: src/components/save-panel.tsx:194
 msgid "GIF, light"
 msgstr "GIF ライト"
 
@@ -169,6 +177,14 @@ msgstr "ライト"
 msgid "Light or dark"
 msgstr "ライト／ダークの切り替え"
 
+#: src/lib/picture-size.ts:18
+msgid "LinkedIn cover"
+msgstr "LinkedInのカバー"
+
+#: src/components/save-panel.tsx:101
+msgid "LinkedIn does not take a GIF as a cover."
+msgstr "LinkedInのカバーにGIFは使えません。"
+
 #: src/components/how-to-read.tsx:21
 msgid "Main language"
 msgstr "主な言語"
@@ -222,6 +238,10 @@ msgstr "一時停止"
 msgid "Peaked waves (kataonami)"
 msgstr "片男波"
 
+#: src/components/save-panel.tsx:130
+msgid "Picture size"
+msgstr "画像サイズ"
+
 #: src/lib/option-fields.ts:145
 msgid "Pixel size"
 msgstr "ピクセルの大きさ"
@@ -230,13 +250,17 @@ msgstr "ピクセルの大きさ"
 msgid "Play"
 msgstr "再生"
 
-#: src/components/save-panel.tsx:109
+#: src/components/save-panel.tsx:201
 msgid "PNG, dark"
 msgstr "PNG ダーク"
 
-#: src/components/save-panel.tsx:107
+#: src/components/save-panel.tsx:199
 msgid "PNG, light"
 msgstr "PNG ライト"
+
+#: src/lib/picture-size.ts:24
+msgid "Post or link picture"
+msgstr "投稿・リンク用の画像"
 
 #: src/components/privacy-page.tsx:15
 #: src/components/site-footer.tsx:21
@@ -305,11 +329,11 @@ msgstr "砂の色"
 msgid "Sand cone"
 msgstr "盛り砂"
 
-#: src/components/save-panel.tsx:73
+#: src/components/save-panel.tsx:89
 msgid "Save"
 msgstr "保存"
 
-#: src/components/save-panel.tsx:123
+#: src/components/save-panel.tsx:215
 msgid "Saved {name}"
 msgstr "{name}を保存しました"
 
@@ -326,13 +350,17 @@ msgstr "季節"
 msgid "Select the text and copy it"
 msgstr "テキストを選択してコピーしてください"
 
-#: src/components/save-panel.tsx:84
+#: src/components/save-panel.tsx:107
 msgid "Share"
 msgstr "共有"
 
 #: src/lib/option-fields.ts:96
 msgid "Sharp"
 msgstr "角ばった石"
+
+#: src/components/save-panel.tsx:165
+msgid "Sharpness"
+msgstr "鮮明さ"
 
 #: src/lib/option-fields.ts:147
 msgid "Small"
@@ -387,11 +415,11 @@ msgstr "夏"
 msgid "The answer from GitHub stays in the memory of the server for up to 1 hour. Your network address also stays in memory for up to 1 hour, to limit how often one visitor can ask. Neither is written to logs or to disk."
 msgstr "GitHubから受け取ったデータは、最長1時間サーバーのメモリに残ります。あなたのIPアドレスも、利用回数を制限するため、最長1時間メモリに残ります。どちらもログやディスクには書き込みません。"
 
-#: src/components/save-panel.tsx:128
+#: src/components/save-panel.tsx:220
 msgid "The browser did not share the file. You can find it in your downloads."
 msgstr "ブラウザで共有できませんでした。ファイルはダウンロード先に保存されています。"
 
-#: src/components/save-panel.tsx:125
+#: src/components/save-panel.tsx:217
 msgid "The picture could not be made. Try again."
 msgstr "画像を作成できませんでした。もう一度お試しください。"
 
@@ -459,7 +487,7 @@ msgstr "リクエストが多すぎます。{wait}にもう一度お試しくだ
 msgid "Your browser draws the garden and makes the pictures. They are not sent to the server. The site sets no cookies of its own and counts no visits."
 msgstr "庭を描くのも画像を作るのも、あなたのブラウザです。サーバーには送りません。このサイト自身はCookieを使わず、アクセス数の計測も行いません。"
 
-#: src/components/drawn-garden.tsx:63
+#: src/components/drawn-garden.tsx:84
 #: src/components/garden-sign.tsx:54
 msgid "Your GitHub, as a zen garden"
 msgstr "あなたのGitHubを枯山水に"
@@ -468,7 +496,7 @@ msgstr "あなたのGitHubを枯山水に"
 msgid "ZEN Garden Banner: your GitHub, as a zen garden"
 msgstr "ZEN Garden Banner: あなたのGitHubを枯山水に"
 
-#: src/components/drawn-garden.tsx:56
+#: src/components/drawn-garden.tsx:75
 msgid "Zen garden of {label}"
 msgstr "{label}の枯山水"
 

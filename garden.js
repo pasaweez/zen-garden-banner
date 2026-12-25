@@ -20,8 +20,13 @@ export function palette(theme,o){
  const out=c.map(rgb);
  out.push(rgb(theme==='light'?c[0]:q.glow),rgb(theme==='light'?c[1]:q.glowG),rgb(q.lamp),rgb(q.riverH),...q.cone.map(rgb));while(out.length<64)out.push([0,0,0]);return out}
 const SITES=[[95,157],[649,231],[295,50],[494,120],[604,93]];
-export function garden(u,o){
- const who=u.label,px=o.px,W=Math.floor(FW/px),H=Math.floor(FH/px),N=W*H,g=o.gap;
+export const BANNER={w:FW,h:FH};
+// A picture of w x h output pixels, with the whole garden in the middle. c: output pixels for one garden pixel. W, H: garden pixels,
+// where the last one may be cut. ox, oy: garden pixels of plain sand before the garden.
+export function view(o,{w,h}=BANNER){const px=o.px,c=Math.floor(Math.min(w/FW,h/FH)*px),W=Math.ceil(w/c),H=Math.ceil(h/c);
+ return{c,W,H,ox:Math.floor((W-FW/px)/2),oy:Math.floor((H-FH/px)/2)}}
+export function garden(u,o,size){
+ const who=u.label,px=o.px,{W,H,ox,oy}=view(o,size),N=W*H,g=o.gap,CW=W*px,CH=H*px,area=CW*CH/(FW*FH);
  let S=u.repos.slice(0,o.max).map(r=>({...r,r:Math.min(30,10+4.3*Math.log10(r.commits))*o.size/100}));
  // each language gets one of the five Ryoan-ji places
  const L=Object.create(null);S.forEach(s=>(L[s.lang]=L[s.lang]||[]).push(s));let G=Object.values(L).sort((a,b)=>b.length-a.length||b.reduce((t,s)=>t+s.r,0)-a.reduce((t,s)=>t+s.r,0));
@@ -45,17 +50,18 @@ export function garden(u,o){
  const D=(x,y)=>{let best=1e9,bk=0;const gd=new Float64Array(ng).fill(1e9);
   if(empty){return[Math.hypot(x-310,y-175),0]}
   for(const s of S){const dx=x-s.x,dy=y-s.y,c=Math.cos(s.th),n=Math.sin(s.th),p=dx*c+dy*n,q=dy*c-dx*n,k=Math.hypot(p/s.a,q/s.b)||1e-6,l=Math.hypot(p/s.a/s.a,q/s.b/s.b)||1e-6;
-   const an=Math.atan2(q,p),d=(k<1?(k-1)*s.b:k*(k-1)/l)-s.m*(1+.22*Math.sin(3*an+s.x)+.13*Math.sin(5*an+s.y)),e=gd[s.g],h=Math.max(10-Math.abs(d-e),0)/10;gd[s.g]=Math.min(d,e)-h*h*2.5}
+   const far=k<1?(k-1)*s.b:k*(k-1)/l,e=gd[s.g];if(far-s.m*1.35>e+10)continue;// too far to change this group
+   const an=Math.atan2(q,p),d=far-s.m*(1+.22*Math.sin(3*an+s.x)+.13*Math.sin(5*an+s.y)),h=Math.max(10-Math.abs(d-e),0)/10;gd[s.g]=Math.min(d,e)-h*h*2.5}
   gd.forEach((d,k)=>{if(d<best){best=d;bk=k}});return[best,bk]};
  const tri=x=>Math.abs((x%1+1)%1*2-1);
  const line=(x,y)=>{const m=v=>((v%g)+g)%g<px;
   switch(rake){case'wave':return m(y+6*Math.sin(x/70*TAU/1.2));case'katao':return m(y+9*Math.abs(Math.sin(x/84*Math.PI)));case'ajiro':return m(y+12*tri(x/48));
-  case'check':return((x/36|0)+(y/36|0))%2?m(x%36+4):m(y%36+4);
+  case'check':return Math.floor(x/36)+Math.floor(y/36)&1?m(x-36*Math.floor(x/36)+4):m(y-36*Math.floor(y/36)+4);
   case'seigaiha':{const R=g*2.5;for(let j=Math.ceil((y+R)/(R/2));;j--){const cy=j*R/2,cx=Math.round((x-(j&1)*R)/(2*R))*2*R+(j&1)*R,d=Math.hypot(x-cx,y-cy);if(d<R)return(R-d)%(R/3)<px;if(cy<y-R)return false}}
   default:return m(y)}};
  const rv=y=>400+24*Math.sin(y/FH*TAU*.85+.6);
  const mossIn=(x,y,d,k)=>d<0&&S.some(s=>s.g===k&&s.m>1.5&&Math.hypot(x-s.x,y-s.y)<s.a+s.m*1.6);
- const cell=(fn)=>{for(let j=0,i=0;j<H;j++)for(let k=0;k<W;k++,i++)fn(i,(k+.5)*px,(j+.5)*px,k,j,(BAY[j&7][k&7]+.5)/64)};
+ const cell=(fn)=>{for(let j=-oy,i=0;j<H-oy;j++)for(let k=-ox;k<W-ox;k++,i++)fn(i,(k+.5)*px,(j+.5)*px,k,j,(BAY[j&7][k&7]+.5)/64)};
  cell((i,x,y,cx,cy,b)=>{const[d,k]=D(x,y);
   if(mossIn(x,y,d,k)){kind[i]=2;base[i]=P.moss+(d>-px*1.2?0:b>.72?2:b>.2?1:0);return}
   
@@ -82,20 +88,20 @@ export function garden(u,o){
   if(cone){const dx=x-cone.x,dy=y-cone.y,d=Math.hypot(dx,dy);if(d<30)put(i,Math.min(20,(30-d)*1.1),d<11?P.cone+2:P.cone+ton(dx/d,dy/d,.8,b,3,.8))}
   if(lamp){const dx=x-lamp.x,dy=y-lamp.y,a=Math.atan2(dy,dx),sec=Math.round(a/(TAU/6))*TAU/6,d=Math.hypot(dx,dy)*Math.cos(a-sec);if(d<16)put(i,26-d*.6,d<4?P.st+4:Math.abs(d-14.5)<px*.5?P.st:P.st+ton(Math.cos(sec),Math.sin(sec),.8,b,5,.5))}
   if(o.river&&Math.abs(y-FH*.56)<13&&Math.abs(x-rv(FH*.56))<46)put(i,7,Math.abs(y-FH*.56)>13-px?P.st+1:(hash('b'+cx+'.'+cy)%9===0)?P.st+2:P.st+3);
-  if(o.frame){if(y<14)put(i,24,y>14-px?P.tile:(x%12<px?P.tile:P.tile+1));if(y>FH-24){hgt[i]=0;put(i,10,y<FH-24+px?P.wood:((y-FH+24)%8<px)?P.wood:(hash('w'+(cx/9|0)+'.'+(y/8|0))%3?P.wood+1:P.wood+2))}}
+  if(o.frame){const X=x+ox*px,Y=y+oy*px;if(Y<14)put(i,24,Y>14-px?P.tile:(X%12<px?P.tile:P.tile+1));if(Y>CH-24){hgt[i]=0;put(i,10,Y<CH-24+px?P.wood:((Y-CH+24)%8<px)?P.wood:(hash('w'+((cx+ox)/9|0)+'.'+(Y/8|0))%3?P.wood+1:P.wood+2))}}
  });
  // shadows: walk toward the light
- cell((i,x,y,cx,cy)=>{if(kind[i]===3&&hgt[i]>2.5)return;for(let n=1;n<=Math.ceil(30/px);n++){const X=Math.round(cx+LX*n*1.15),Y=Math.round(cy+LY*n*1.15);if(X<0||Y<0||X>=W||Y>=H)return;if(hgt[Y*W+X]>n*px*1.25+hgt[i]){if(kind[i]===2)base[i]=P.shMoss;else if(kind[i]===1)base[i]=P.shGroove;else if(kind[i]===0)base[i]=P.shSand;else if(kind[i]===4){base[i]=P.shSand;flow[i]=-1}return}}});
+ cell((i,x,y,cx,cy)=>{if(kind[i]===3&&hgt[i]>2.5)return;for(let n=1;n<=Math.ceil(30/px);n++){const X=Math.round(cx+LX*n*1.15)+ox,Y=Math.round(cy+LY*n*1.15)+oy;if(X<0||Y<0||X>=W||Y>=H)return;if(hgt[Y*W+X]>n*px*1.25+hgt[i]){if(kind[i]===2)base[i]=P.shMoss;else if(kind[i]===1)base[i]=P.shGroove;else if(kind[i]===0)base[i]=P.shSand;else if(kind[i]===4){base[i]=P.shSand;flow[i]=-1}return}}});
  const glow=new Float32Array(N).fill(9);if(lamp)cell((i,x,y)=>{if(kind[i]<2)glow[i]=Math.hypot(x-lamp.x,y-lamp.y)/52});
  const lq=rng(who+'leaf'+o.salt),// each repo sheds leaves: 2 if pushed this week, 1 if this quarter
-  fresh=Math.round(Math.max(1,S.reduce((t,s)=>t+(s.push<=7?2:s.push<=90?1:0),0))*o.leaves/100),nl=o.season==='winter'?fresh*5:fresh,leaf=[...Array(nl)].map(()=>({x:lq()*FW,y:lq()*FH,vx:60+lq()*110,vy:40+lq()*70,off:lq(),w:lq()*6,c:lq()>.5?P.leafA:P.leafB}));
- const rest=[...Array(o.season==='winter'?0:fresh*2)].map(()=>[lq()*W|0,lq()*H|0,lq()>.5?P.leafA:P.leafB]);
+  fresh=Math.round(Math.max(1,S.reduce((t,s)=>t+(s.push<=7?2:s.push<=90?1:0),0))*o.leaves/100),nl=Math.round((o.season==='winter'?fresh*5:fresh)*area),leaf=[...Array(nl)].map(()=>({x:lq()*CW,y:lq()*CH,vx:60+lq()*110,vy:40+lq()*70,off:lq(),w:lq()*6,c:lq()>.5?P.leafA:P.leafB}));
+ const rest=[...Array(o.season==='winter'?0:Math.round(fresh*2*area))].map(()=>[lq()*W|0,lq()*H|0,lq()>.5?P.leafA:P.leafB]);
  for(const[x,y,c]of rest){const i=y*W+x;if(kind[i]!==3){base[i]=c;if(x+1<W&&kind[i+1]!==3)base[i+1]=c}}
  return{W,H,px,S,hit,rings,rake,leaves:fresh,frame(t,dark,out){out=out||new Uint8Array(N);out.set(base);
   for(let i=0;i<N;i++){
    if(flow[i]>=0){const f=((flow[i]*3-t/LOOP*6)%1+1)%1;if(f<.16)out[i]=P.riverH}
-   if(dark&&glow[i]<1.1&&(out[i]===P.sand||out[i]===P.groove)){const b=(BAY[(i/W|0)&7][i%W&7]+.5)/64;if(glow[i]+.06*Math.sin(t*TAU/3)+(b-.5)*.7<.6)out[i]=out[i]===P.sand?P.glow:P.glowG}}
-  if(lamp){const c=(lamp.y/px|0)*W+(lamp.x/px|0);if(dark)out[c]=out[c+1]=out[c-1]=out[c+W]=out[c-W]=P.lamp}
+   if(dark&&glow[i]<1.1&&(out[i]===P.sand||out[i]===P.groove)){const b=(BAY[(i/W|0)-oy&7][i%W-ox&7]+.5)/64;if(glow[i]+.06*Math.sin(t*TAU/3)+(b-.5)*.7<.6)out[i]=out[i]===P.sand?P.glow:P.glowG}}
+  if(lamp){const c=((lamp.y/px|0)+oy)*W+(lamp.x/px|0)+ox;if(dark)out[c]=out[c+1]=out[c-1]=out[c+W]=out[c-W]=P.lamp}
   for(const l of leaf){const f=(t/LOOP+l.off)%1,x=Math.floor((l.x+l.vx*f+7*Math.sin(f*TAU*2+l.w))/px),y=Math.floor((l.y+l.vy*f)/px);const set=(a,b)=>{if(a>=0&&b>=0&&a<W&&b<H)out[b*W+a]=l.c};set(x,y);if(o.season!=='winter'&&f>.06&&f<.94){Math.sin(f*TAU*4+l.w)>0?set(x+1,y):set(x,y+1);set(x+1,y+1)}}
   return out}}}
 function lzw(px,out){ // GIF LZW, 6-bit
@@ -104,12 +110,14 @@ function lzw(px,out){ // GIF LZW, 6-bit
  out.push(M);emit(C);let p=px[0];
  for(let i=1;i<px.length;i++){const k=p*64+px[i],d=dict[k];if(d>=0){p=d;continue}emit(p);if(next<4096){dict[k]=next++;if(next-1===1<<size&&size<12)size++}else{emit(C);dict.fill(-1);next=66;size=7}p=px[i]}
  emit(p);emit(E);if(bits)blk.push(acc&255);if(blk.length){out.push(blk.length);for(const b of blk)out.push(b)}out.push(0)}
-export async function gif(u,o,theme,tick,frames=LOOP*FPS){const G=garden(u,o),s=G.px,W=G.W*s,H=G.H*s,out=[],w16=v=>out.push(v&255,v>>8);
+// scale: more output pixels for the same picture.
+export async function gif(u,o,theme,tick,frames=LOOP*FPS,size=BANNER,scale=1){const G=garden(u,o,size),s=view(o,size).c*scale,W=size.w*scale,H=size.h*scale,out=[],w16=v=>out.push(v&255,v>>8);
  out.push(...[...'GIF89a'].map(c=>c.charCodeAt(0)));w16(W);w16(H);out.push(0xF5,0,0);palette(theme,o).forEach(c=>out.push(...c));out.push(0x21,0xFF,11,...[...'NETSCAPE2.0'].map(c=>c.charCodeAt(0)),3,1,0,0,0);
+ if(tick)await tick(0);
  let prev=null;for(let f=0;f<frames;f++){const a=G.frame(f/FPS,theme==='dark');let x0=0,y0=0,x1=G.W-1,y1=G.H-1;
   if(prev){x0=G.W;y0=G.H;x1=y1=-1;for(let i=0;i<a.length;i++)if(a[i]!==prev[i]){const x=i%G.W,y=i/G.W|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)x0=y0=x1=y1=0}
-  const w=(x1-x0+1)*s,h=(y1-y0+1)*s,b=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y0+(y/s|0))*G.W+x0+(x/s|0);b[y*w+x]=prev&&prev[i]===a[i]?T_CLEAR:a[i]}
-  out.push(0x21,0xF9,4,prev?5:4);w16(100/FPS);out.push(T_CLEAR,0,0x2C);w16(x0*s);w16(y0*s);w16(w);w16(h);out.push(0);lzw(b,out);prev=a;if(tick&&f%6===0)await tick(f/frames)}
+  const w=Math.min(W,(x1+1)*s)-x0*s,h=Math.min(H,(y1+1)*s)-y0*s,b=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y0+(y/s|0))*G.W+x0+(x/s|0);b[y*w+x]=prev&&prev[i]===a[i]?T_CLEAR:a[i]}
+  out.push(0x21,0xF9,4,prev?5:4);w16(100/FPS);out.push(T_CLEAR,0,0x2C);w16(x0*s);w16(y0*s);w16(w);w16(h);out.push(0);lzw(b,out);prev=a;if(tick&&f%2===0)await tick(f/frames)}
  out.push(0x3B);return new Uint8Array(out)}
 
 const PICK={rake:['auto','line','wave','katao','ajiro','seigaiha','check'],rings:['auto',...'0123456789'],shape:['rock','round'],season:['spring','summer','autumn','winter'],bg:['sand','github']};
