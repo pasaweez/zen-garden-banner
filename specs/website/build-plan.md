@@ -1,6 +1,6 @@
 # Build plan and tests
 
-Status: draft for review. The product rules are in [spec.md](spec.md).
+Status: accepted by the owner on 2026-12-25, after a debate between reviewers with three angles. The product rules are in [spec.md](spec.md).
 
 Address: `https://zen-garden-banner.helix-code-labs.com`
 
@@ -21,19 +21,35 @@ Address: `https://zen-garden-banner.helix-code-labs.com`
 
 `GET /health` answers `ok`. Other paths are files from `apps/web/dist`: `/`, `/th/`, `/ja/`, the same with `privacy/`, and `/assets/*`. Anything else is 404. Only GET and HEAD.
 
+- The server reads the site into memory at start and serves exact names only, so no request path touches the disk.
+- `server.mjs` exports a function that takes the clock, the GitHub timeout, and a log function, so tests do not wait. It listens only when it is the main file.
+- Without `CF-Connecting-IP`, the visitor is the socket address.
+- Any unexpected error in a request gives 500 and the process goes on.
+
+Headers:
+
+| On | Header |
+|---|---|
+| All | `Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'` |
+| All | `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Strict-Transport-Security: max-age=31536000` |
+| Pages | `Cache-Control: no-cache, no-transform`. Without `no-transform`, Cloudflare adds a script |
+| `/assets/*` | `public, max-age=31536000, immutable` |
+| API | `no-store` |
+
+`X-Forwarded-Proto: http` gets a 301 to https. Request and header timeouts are 10 s.
+
 Page address: `?u=<name>&o=<options in the format of formatOptions>`.
 
 Settings: `GITHUB_TOKEN`, `HOST` (127.0.0.1), `PORT` (4810), `STATIC_DIR`, `BLOCKED_NAMES`, and `GITHUB_GRAPHQL_URL` for tests.
 
 ## Parts
 
-| Lane | Files |
+| Builder | Files |
 |---|---|
-| Server | `server.mjs`, `limits.mjs`, `server.test.mjs` |
-| Site | `apps/web/` without `e2e/` |
-| Delivery | `apps/web/e2e/`, `Dockerfile`, `.dockerignore`, `.github/workflows/` |
+| Server | `server.mjs`, `limits.mjs`, `profile.mjs`, `server.test.mjs` |
+| Site | `apps/web/`, then the browser tests, the image, and CI |
 
-The workspace files and this contract come first, in one commit. The lanes join one at a time.
+The workspace files and this contract come first, in one commit.
 
 ## Tests
 
@@ -44,17 +60,18 @@ We follow the test pyramid: many small tests, some in the middle, few through th
 | Unit | `node test.mjs`, `node --test`, Vitest | Garden, options, GIF. Limits with a fake clock: each row, IPv6 /64, two visitors, the window end. Address to options and back. Username cleaning. |
 | Integration | `node --test`: the real server on a real port with a fake GitHub | Each row of the error table, cache, GitHub stop and restart, headers, path tricks, `//`, block list, logs without names or addresses |
 | Integration | Vitest with Testing Library: the real page with router and Lingui, and a fake `fetch` | Draw, each error code as text, options change the address, a late answer does not replace a newer one |
-| End to end | Playwright on the built site, the real server, and a fake GitHub. Chromium and WebKit, 1440 and 390 px | Six journeys, below |
-| After deploy | A script against the live address | Three languages, one real garden, headers, `/health` |
+| Built files | `node --test` on `apps/web/dist` | Each language file has its own text, title, `lang`, `hreflang`, and canonical link |
+| End to end | Playwright on the built image with a fake GitHub. Chromium at 1440 px and WebKit at 390 px | Four journeys, below |
+| After deploy | A script against the live address | Three languages, one real garden, headers |
 
-Journeys:
+Journeys, 8 runs in all:
 
-1. Type a name, see the garden, reload, see the same garden.
-2. Change options, switch to Thai, keep the garden and options.
-3. Save a GIF and a PNG. The GIF has the same bytes as the one from Node.
-4. Unknown name, then a good name.
-5. Copy the profile text with the picked options.
-6. Keyboard only, reduced motion, and an axe check of each page.
+1. Type a name, see the garden, change options, reload, and see the same garden.
+2. Switch to Thai and Japanese and keep the garden. Nothing is wider than the screen. The garden and the first option are on the screen together.
+3. Save a GIF and a PNG. The GIF has the same bytes as the one Node makes from the same JSON.
+4. Keyboard only, with an axe check of each page, and no error in the console under the real headers.
+
+Each test sends its own `CF-Connecting-IP`, so the limits do not mix. Pictures are compared with reduced motion on. Error texts, the profile text, the clipboard, and the share sheet are tested in Testing Library.
 
 Rules:
 
@@ -70,7 +87,8 @@ Rules:
 
 ## Launch
 
-1. CI on `main` runs all tests, then pushes one image to GHCR. A failed test stops the push.
+1. CI has read-only rights. Only the job that runs our own Action may write to the repository, and it installs no packages. Only the publish job on `main` may write packages. It pushes the same image that the browser tests used.
 2. The host pins the image by digest. The container has a read-only disk, no extra rights, a normal user, no open port, and a memory limit.
 3. The tunnel and DNS get one new name. The old rules are saved first.
-4. Undo: put the old rules back and stop the container. No data is lost, because none is stored.
+4. The site goes up with `noindex` first, for the owner to check. `noindex` goes away after the owner says yes. A native check of the Japanese and a test on real phones come before that.
+5. Undo: put the old rules back and stop the container. No data is lost, because none is stored.

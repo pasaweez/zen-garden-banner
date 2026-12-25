@@ -1,6 +1,6 @@
 # Website: draw and download your garden
 
-Status: proposed on 2026-12-25. No website code is written before the owner accepts it.
+Status: accepted by the owner on 2026-12-25.
 
 ## Goal
 
@@ -68,7 +68,8 @@ apps/web                            React site
 
 - One route, `/{-$locale}/`. `/en/` and unknown languages give 404.
 - No automatic redirect ([Google's advice](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)). The header has three links: `EN`, `ไทย`, `日本語`.
-- The garden is in the address: `?u=<username>&o=<options>`. The options use the text format the Action already reads. Changing the language keeps both.
+- The garden is in the address: `?u=<username>&o=<options>`. The options use the text format the Action already reads. Changing the language keeps both. Names such as `123` stay text. Bad options fall back to the defaults.
+- A new name adds a step to the Back button. An option change does not.
 - Lingui reads texts from the code into `.po` files. The build fails when a translation is missing.
 - Each page is prerendered with its own text, title, description, `lang`, `hreflang` links, and canonical link. The final domain is a build setting.
 - The browser draws the page again with `createRoot` and does not hydrate it. Hydration gave a React error in the spike. The page has a still picture under the canvas, so the first view is not empty before the script runs.
@@ -83,7 +84,7 @@ After drawing:
 
 - The garden goes across the page at the top, never cropped, so it shows the same picture the visitor saves.
 - Its height is at most 60 % of the window. On a wide, low window the picture is centered, with plain ground color at the sides. Without this rule, a 1440 px wide window gives a 555 px high garden and pushes the options off the screen.
-- The garden stays at the top while the options scroll. On a phone in landscape it scrolls away.
+- The garden stays at the top while the options scroll, when the window is at least 500 px high. In a lower window it scrolls away.
 - Below: the username box, light or dark, play or pause, move the stones, then four tabs (Sand, Stones, Objects, Season), and Save.
 
 Look:
@@ -92,12 +93,26 @@ Look:
 - Controls are 44 px high on touch screens. Control borders have a contrast of at least 3:1.
 - Thai uses IBM Plex Sans Thai Looped, served from the site. English and Japanese use system fonts.
 - With reduced motion on, the garden starts paused.
+- Selects are the native ones, so a phone shows its own picker.
+- Pointing at or tapping a stone shows its repository, as today.
+
+States:
+
+| State | What the visitor sees |
+|---|---|
+| Loading | The old garden stays, the button is off, "Reading name" |
+| Error | The old garden and the typed name stay, with the message |
+| A shared link opens | The layout after drawing, with a loading line, not the sign |
+| A shared link fails | The sign with the name filled in, and the message |
+| No repositories | "This garden waits for its first stone" |
+
+The message for an unknown name says that organizations do not work.
 
 ## Save
 
 - GIF or PNG, light or dark. The browser makes the file, so it costs the server nothing.
 - No Web Worker. The heaviest garden took 0.4 s, and 1.4 s on a CPU slowed 4 times. The longest freeze was 0.55 s. Pausing more often inside `gif()` makes it shorter.
-- On a phone that can share files, Save opens the share sheet. Elsewhere it downloads.
+- Save always downloads. A browser that can share files also gets a Share button when the file is ready.
 - "Add to my GitHub profile" shows the workflow and the README text, as the current page does.
 
 ## API and limits
@@ -106,16 +121,18 @@ GitHub gives one account 5,000 points an hour, and one lookup costs 1.
 
 | Limit | Value |
 |---|---|
-| All requests from one visitor | 60 a minute |
+| Garden requests from one visitor. Files have no limit | 60 a minute |
 | New lookups from one visitor | 10 a minute, 60 an hour |
 | New lookups from everyone | 3,000 an hour |
-| Lookups running at once | 5 |
+| Lookups running at once | 5, and 2 from one visitor |
 
 - An answer stays in memory for 1 hour, for at most 1,000 names. A timer deletes old ones.
 - The limits are counters in memory in `server.mjs`. There is one server process, so no Redis.
 - The visitor's address comes from `CF-Connecting-IP`. The server is reachable only through the tunnel. Without this, all visitors share one limit. IPv6 addresses count by /64.
 - `/health` has no limit and does not call GitHub.
-- When GitHub says stop, the API stops until the time GitHub gives, and still answers from memory.
+- GitHub reports a limit with status 200, 403, or 429. The API then stops for the `retry-after` time, else until the reset time when nothing is left, else for 60 s. It still answers from memory.
+- A lookup may take 12 s.
+- The counters hold visitor addresses in memory for at most 1 hour. They have a maximum size.
 - Logs have no usernames, addresses, or tokens.
 
 ## Security and privacy
@@ -126,10 +143,7 @@ GitHub gives one account 5,000 points an hour, and one lookup costs 1.
 
 ## Checks
 
-- Vitest: options in the address. `test.mjs`: limits, back-off, cache.
-- Playwright in Chromium and WebKit, at 390 px and 1440 px: draw, change an option, change the language, save, unknown name, limit reached. Axe on each page.
-- The GIF from the site has the same bytes as the GIF from Node. The spike shows this is possible.
-- By hand on a real iPhone and Android phone: saving an animated GIF.
+See [build-plan.md](build-plan.md).
 
 ## Cost
 
@@ -146,8 +160,4 @@ GitHub gives one account 5,000 points an hour, and one lookup costs 1.
 
 ## Open, for the owner
 
-These block the launch, not the build:
-
-- The address of the site.
-- The GitHub token: fine-grained, public repositories only. It is not tested with our query yet.
-- A contact for privacy questions.
+- A contact for privacy questions. Until then, the page links to the repository issues.
