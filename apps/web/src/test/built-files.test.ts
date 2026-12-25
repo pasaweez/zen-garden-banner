@@ -18,7 +18,7 @@ const PAGES = [
   ['/ja/', 'ja', 'あなたのGitHubを枯山水に', '枯山水'],
   ['/privacy/', 'en', 'What the site reads', 'Privacy'],
   ['/th/privacy/', 'th', 'เว็บนี้อ่านอะไร', 'ความเป็นส่วนตัว'],
-  ['/ja/privacy/', 'ja', '読み取る情報', 'プライバシー'],
+  ['/ja/privacy/', 'ja', '取得する情報', 'プライバシー'],
 ] as const;
 
 const read = (path: string) => readFileSync(`${DIST}${path}index.html`, 'utf8');
