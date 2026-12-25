@@ -1,0 +1,7 @@
+import { createRequire } from 'node:module'; import http from 'node:http'; import {readFileSync} from 'node:fs'; import * as G from '../../../garden.js';
+const {chromium,webkit}=createRequire(import.meta.url)('@playwright/test');
+const s=http.createServer((q,r)=>q.url==='/garden.js'?r.writeHead(200,{'content-type':'text/javascript'}).end(readFileSync(new URL('../../../garden.js',import.meta.url))):r.writeHead(200,{'content-type':'text/html'}).end('<p>x')).listen(4824,'127.0.0.1');
+const f=async()=>{const G=await import('/garden.js');const L=['TypeScript','Go','Rust','Python','C'];const U={label:'heavy',age:12,active:300,repos:Array.from({length:15},(_,i)=>({name:'r'+i,stars:50-i,commits:50*(i+1)**2,born:2500-i*100,push:i%3*4,lang:L[i%5]}))};
+ const o={...G.DEF,river:true,lantern:true,cone:true,steps:true,season:'autumn',leaves:300,moss:250,px:2};let last=performance.now(),max=0;const t=last;const b=await G.gif(U,o,'light',()=>{const n=performance.now();max=Math.max(max,n-last);last=n;return new Promise(r=>setTimeout(r))},120);return {bytes:b.length,total:Math.round(performance.now()-t),longestBlock:Math.round(max)}};
+for(const [n,b] of [['chromium',chromium],['webkit',webkit]]){const br=await b.launch();const p=await br.newPage();await p.goto('http://127.0.0.1:4824/');console.log(n,await p.evaluate(f));
+ if(n==='chromium'){const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:4});console.log(n,'4x slower CPU',await p.evaluate(f))}await br.close()}s.close();

@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-25 11:58+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. placeholder {0}: 12
+#: src/routes/{-$locale}/index.tsx:17
+msgid "{0, plural, one {# stone} other {# stones}}"
+msgstr "{0, plural, one {# stone} other {# stones}}"
+
+#: src/routes/{-$locale}/index.tsx:21
+msgid "From profile"
+msgstr "From profile"
+
+#: src/routes/{-$locale}/index.tsx:18
+msgid "GitHub username"
+msgstr "GitHub username"
+
+#: src/routes/{-$locale}/index.tsx:22
+msgid "Light"
+msgstr "Light"
+
+#: src/routes/{-$locale}/index.tsx:21
+msgid "Rake pattern"
+msgstr "Rake pattern"
+
+#: src/routes/{-$locale}/index.tsx:20
+msgid "Sand"
+msgstr "Sand"
+
+#: src/routes/{-$locale}/index.tsx:19
+msgid "Save GIF"
+msgstr "Save GIF"
+
+#: src/routes/{-$locale}/index.tsx:20
+msgid "Stones"
+msgstr "Stones"
+
+#: src/routes/{-$locale}/index.tsx:17
+msgid "Your GitHub, as a zen garden"
+msgstr "Your GitHub, as a zen garden"
