@@ -1,0 +1,477 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-25 12:27+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: th\n"
+
+#: src/components/status-line.tsx:42
+msgid "{label} has no public repository with commits yet. This garden waits for its first stone."
+msgstr "{label} ยังไม่มี repo สาธารณะที่มี commit สวนนี้รอหินก้อนแรกอยู่"
+
+#: src/components/status-line.tsx:48
+msgid "{label}: {stones, plural, one {# stone} other {# stones}}, active on {active, plural, one {# day} other {# days}} in the last year. Point at a stone, or tap it, to see its repository."
+msgstr "{label}: หิน {stones, plural, other {# ก้อน}} มีความเคลื่อนไหว {active, plural, other {# วัน}}ในปีที่ผ่านมา ชี้หรือแตะหินเพื่อดู repo"
+
+#: src/components/status-line.tsx:64
+msgid "{name}: {commits, plural, one {# commit} other {# commits}}, made {born}, last push {push}, {lang}"
+msgstr "{name}: {commits, plural, other {# commit}} สร้างเมื่อ {born} push ล่าสุด {push} {lang}"
+
+#: src/components/status-line.tsx:78
+msgid "A username has only letters, numbers, and single hyphens, up to 39."
+msgstr "ชื่อผู้ใช้มีได้เฉพาะตัวอักษรอังกฤษ ตัวเลข และขีดกลางที่ไม่ติดกัน ไม่เกิน 39 ตัว"
+
+#: src/components/profile-steps.tsx:14
+#: src/components/save-panel.tsx:90
+msgid "Add to my GitHub profile"
+msgstr "ใส่ในโปรไฟล์ GitHub"
+
+#: src/components/how-to-read.tsx:25
+msgid "Age of the account"
+msgstr "อายุบัญชี"
+
+#: src/components/how-to-read.tsx:17
+msgid "Age of the repository"
+msgstr "อายุของ repo"
+
+#: src/components/garden-sign.tsx:48
+msgid "An example garden"
+msgstr "สวนตัวอย่าง"
+
+#: src/lib/option-fields.ts:129
+msgid "Autumn"
+msgstr "ใบไม้ร่วง"
+
+#: src/lib/option-fields.ts:40
+msgid "Checks (ichimatsu)"
+msgstr "ตาราง (ichimatsu)"
+
+#: src/lib/option-fields.ts:112
+msgid "Clipped shrubs"
+msgstr "พุ่มไม้ตัดกลม"
+
+#: src/components/privacy-page.tsx:60
+msgid "Cloudflare delivers this site and processes the network addresses of visitors to do so."
+msgstr "Cloudflare เป็นผู้ส่งเว็บนี้ไปยังผู้เข้าชม จึงต้องประมวลผล IP address ของผู้เข้าชม"
+
+#: src/components/profile-steps.tsx:85
+msgid "Copied"
+msgstr "คัดลอกแล้ว"
+
+#: src/components/profile-steps.tsx:82
+msgid "Copy"
+msgstr "คัดลอก"
+
+#: src/components/garden-tools.tsx:33
+msgid "Dark"
+msgstr "มืด"
+
+#: src/components/how-to-read.tsx:29
+msgid "Days with activity in the last year"
+msgstr "จำนวนวันที่มีความเคลื่อนไหวในปีที่ผ่านมา"
+
+#: src/components/name-form.tsx:40
+msgid "Draw garden"
+msgstr "วาดสวน"
+
+#: src/components/save-panel.tsx:119
+msgid "Drawing {percent}"
+msgstr "กำลังวาด {percent}"
+
+#: src/lib/option-fields.ts:114
+msgid "Dry stream and bridge"
+msgstr "ลำธารแห้งและสะพาน"
+
+#: src/components/garden-sign.tsx:57
+msgid "Every stone is one of your repositories. Rake the sand, pick a season, then save it as a picture for any place you like."
+msgstr "หินแต่ละก้อนคือ repo ของคุณ เลือกลายทราย เลือกฤดู แล้วบันทึกเป็นรูปไปใช้ที่ไหนก็ได้"
+
+#: src/components/how-to-read.tsx:32
+msgid "Falling leaves"
+msgstr "ใบไม้ร่วง"
+
+#: src/lib/option-fields.ts:26
+msgid "From profile"
+msgstr "ตามโปรไฟล์"
+
+#: src/components/garden-options.tsx:18
+msgid "Garden options"
+msgstr "ตัวเลือกของสวน"
+
+#: src/components/save-panel.tsx:101
+msgid "GIF, dark"
+msgstr "GIF มืด"
+
+#: src/components/save-panel.tsx:99
+msgid "GIF, light"
+msgstr "GIF สว่าง"
+
+#: src/components/status-line.tsx:93
+msgid "GitHub did not answer. Try again."
+msgstr "GitHub ไม่ตอบ ลองอีกครั้ง"
+
+#: src/components/status-line.tsx:84
+msgid "GitHub has no user named \"{name}\". Organizations do not work."
+msgstr "ไม่พบผู้ใช้ชื่อ \"{name}\" ใน GitHub และใช้กับ organization ไม่ได้"
+
+#: src/lib/option-fields.ts:68
+msgid "GitHub page"
+msgstr "กลืนกับ GitHub"
+
+#: src/components/name-form.tsx:28
+#: src/components/name-form.tsx:29
+msgid "GitHub username"
+msgstr "ชื่อผู้ใช้ GitHub"
+
+#: src/components/not-found-page.tsx:29
+msgid "Go to the garden"
+msgstr "ไปที่สวน"
+
+#: src/lib/option-fields.ts:57
+msgid "Groove gap"
+msgstr "ระยะร่องทราย"
+
+#: src/lib/option-fields.ts:65
+msgid "Ground"
+msgstr "สีพื้น"
+
+#: src/components/privacy-page.tsx:32
+msgid "How long it stays"
+msgstr "เก็บไว้นานแค่ไหน"
+
+#: src/components/how-to-read.tsx:8
+msgid "How to read a garden"
+msgstr "วิธีอ่านสวน"
+
+#: src/components/profile-steps.tsx:18
+msgid "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
+msgstr "ใน repo โปรไฟล์ <0>{name}/{name}</0> สร้างไฟล์ <1>.github/workflows/zen-garden.yml</1> แล้ววางข้อความนี้ ซึ่งมีตัวเลือกที่คุณตั้งไว้แล้ว"
+
+#: src/components/site-header.tsx:27
+msgid "Language"
+msgstr "ภาษา"
+
+#: src/lib/option-fields.ts:149
+msgid "Large"
+msgstr "ใหญ่"
+
+#: src/lib/option-fields.ts:136
+msgid "Leaves or snow"
+msgstr "ใบไม้หรือหิมะ"
+
+#: src/components/garden-tools.tsx:30
+msgid "Light"
+msgstr "สว่าง"
+
+#: src/components/garden-tools.tsx:21
+msgid "Light or dark"
+msgstr "สว่างหรือมืด"
+
+#: src/components/how-to-read.tsx:21
+msgid "Main language"
+msgstr "ภาษาหลักที่ใช้เขียน"
+
+#: src/components/status-line.tsx:91
+msgid "Many people draw gardens now. Try again {wait}."
+msgstr "ตอนนี้มีคนวาดสวนเยอะ ลองใหม่{wait}"
+
+#: src/lib/option-fields.ts:148
+msgid "Medium"
+msgstr "กลาง"
+
+#: src/components/how-to-read.tsx:16
+#: src/lib/option-fields.ts:103
+msgid "Moss"
+msgstr "มอส"
+
+#: src/lib/option-fields.ts:77
+msgid "Most stones"
+msgstr "จำนวนหินสูงสุด"
+
+#: src/components/garden-tools.tsx:38
+msgid "Move the stones"
+msgstr "จัดหินใหม่"
+
+#: src/components/status-line.tsx:62
+msgid "no language"
+msgstr "ไม่ระบุภาษา"
+
+#: src/components/not-found-page.tsx:19
+msgid "Nothing grows here"
+msgstr "ตรงนี้ไม่มีอะไร"
+
+#: src/components/how-to-read.tsx:13
+msgid "Number of commits"
+msgstr "จำนวน commit"
+
+#: src/lib/option-fields.ts:157
+msgid "Objects"
+msgstr "ของแต่งสวน"
+
+#: src/components/profile-steps.tsx:32
+msgid "Open the Actions tab, pick \"Zen garden\", and press \"Run workflow\". After that it runs once a day. GitHub stops daily runs after 60 days with no activity in the repository. You can turn them on again in the same place."
+msgstr "เปิดแท็บ Actions เลือก \"Zen garden\" แล้วกด \"Run workflow\" จากนั้นจะทำงานวันละครั้ง ถ้า repo ไม่มีความเคลื่อนไหว 60 วัน GitHub จะหยุดให้ และเปิดใหม่ได้ที่เดิม"
+
+#: src/components/garden-tools.tsx:57
+msgid "Pause"
+msgstr "หยุด"
+
+#: src/lib/option-fields.ts:37
+msgid "Peaked waves (kataonami)"
+msgstr "คลื่นยอดแหลม (kataonami)"
+
+#: src/lib/option-fields.ts:145
+msgid "Pixel size"
+msgstr "ขนาด pixel"
+
+#: src/components/garden-tools.tsx:57
+msgid "Play"
+msgstr "เล่น"
+
+#: src/components/save-panel.tsx:106
+msgid "PNG, dark"
+msgstr "PNG มืด"
+
+#: src/components/save-panel.tsx:104
+msgid "PNG, light"
+msgstr "PNG สว่าง"
+
+#: src/components/privacy-page.tsx:15
+#: src/components/site-footer.tsx:21
+msgid "Privacy"
+msgstr "ความเป็นส่วนตัว"
+
+#: src/lib/page-meta.ts:13
+msgid "Privacy: Zen garden banner"
+msgstr "ความเป็นส่วนตัว: Zen garden banner"
+
+#: src/components/profile-steps.tsx:40
+msgid "Put this in your README."
+msgstr "วางข้อความนี้ใน README"
+
+#: src/components/privacy-page.tsx:68
+msgid "Questions and removal"
+msgstr "สอบถามและขอลบ"
+
+#: src/components/how-to-read.tsx:24
+#: src/lib/option-fields.ts:32
+msgid "Rake pattern"
+msgstr "ลายคราด"
+
+#: src/components/opening-garden.tsx:14
+#: src/components/status-line.tsx:34
+msgid "Reading {name}"
+msgstr "กำลังอ่าน {name}"
+
+#: src/components/opening-garden.tsx:16
+msgid "Reading the profile"
+msgstr "กำลังอ่านโปรไฟล์"
+
+#: src/components/profile-steps.tsx:41
+msgid "README text"
+msgstr "ข้อความสำหรับ README"
+
+#: src/components/how-to-read.tsx:33
+msgid "Repositories with a recent push"
+msgstr "repo ที่เพิ่ง push"
+
+#: src/components/garden-options.tsx:50
+msgid "Reset options"
+msgstr "คืนค่าเริ่มต้น"
+
+#: src/lib/option-fields.ts:46
+msgid "Rings at stones"
+msgstr "วงรอบหิน"
+
+#: src/components/how-to-read.tsx:28
+msgid "Rings in the sand"
+msgstr "วงบนทราย"
+
+#: src/lib/option-fields.ts:97
+msgid "Round"
+msgstr "มน"
+
+#: src/lib/option-fields.ts:155
+msgid "Sand"
+msgstr "ทราย"
+
+#: src/lib/option-fields.ts:67
+msgid "Sand color"
+msgstr "สีทราย"
+
+#: src/lib/option-fields.ts:113
+msgid "Sand cone"
+msgstr "กองทรายกรวย"
+
+#: src/components/save-panel.tsx:70
+msgid "Save"
+msgstr "บันทึก"
+
+#: src/components/save-panel.tsx:120
+msgid "Saved {name}"
+msgstr "บันทึก {name} แล้ว"
+
+#: src/lib/option-fields.ts:39
+msgid "Scales (seigaiha)"
+msgstr "เกล็ดคลื่น (seigaiha)"
+
+#: src/lib/option-fields.ts:125
+#: src/lib/option-fields.ts:158
+msgid "Season"
+msgstr "ฤดู"
+
+#: src/components/profile-steps.tsx:86
+msgid "Select the text and copy it"
+msgstr "เลือกข้อความแล้วคัดลอกเอง"
+
+#: src/components/save-panel.tsx:81
+msgid "Share"
+msgstr "แชร์"
+
+#: src/lib/option-fields.ts:96
+msgid "Sharp"
+msgstr "เหลี่ยม"
+
+#: src/lib/option-fields.ts:147
+msgid "Small"
+msgstr "เล็ก"
+
+#: src/components/site-footer.tsx:24
+msgid "Source code"
+msgstr "ซอร์สโค้ด"
+
+#: src/lib/option-fields.ts:127
+msgid "Spring"
+msgstr "ใบไม้ผลิ"
+
+#: src/lib/option-fields.ts:118
+msgid "Stepping stones"
+msgstr "ทางหินเหยียบ"
+
+#: src/lib/option-fields.ts:115
+msgid "Stone checkerboard"
+msgstr "แผ่นหินตาราง"
+
+#: src/components/how-to-read.tsx:20
+msgid "Stone groups"
+msgstr "กลุ่มหิน"
+
+#: src/lib/option-fields.ts:117
+msgid "Stone lantern"
+msgstr "โคมหิน"
+
+#: src/lib/option-fields.ts:94
+msgid "Stone shape"
+msgstr "ทรงหิน"
+
+#: src/components/how-to-read.tsx:12
+#: src/lib/option-fields.ts:85
+msgid "Stone size"
+msgstr "ขนาดหิน"
+
+#: src/lib/option-fields.ts:156
+msgid "Stones"
+msgstr "หิน"
+
+#: src/lib/option-fields.ts:35
+msgid "Straight (sazanami)"
+msgstr "เส้นตรง (sazanami)"
+
+#: src/lib/option-fields.ts:128
+msgid "Summer"
+msgstr "ร้อน"
+
+#: src/components/privacy-page.tsx:35
+msgid "The answer from GitHub stays in the memory of the server for up to 1 hour. Your network address also stays in memory for up to 1 hour, to limit how often one visitor can ask. Neither is written to logs or to disk."
+msgstr "ข้อมูลจาก GitHub อยู่ในหน่วยความจำของเซิร์ฟเวอร์ไม่เกิน 1 ชั่วโมง IP address ของคุณก็อยู่ในหน่วยความจำไม่เกิน 1 ชั่วโมงเช่นกัน เพื่อจำกัดจำนวนครั้งที่แต่ละคนใช้ ทั้งสองอย่างไม่ถูกเขียนลง log หรือดิสก์"
+
+#: src/components/save-panel.tsx:125
+msgid "The browser did not share the file. You can find it in your downloads."
+msgstr "เบราว์เซอร์แชร์ไฟล์ไม่ได้ ไฟล์อยู่ในโฟลเดอร์ดาวน์โหลดแล้ว"
+
+#: src/components/save-panel.tsx:122
+msgid "The picture could not be made. Try again."
+msgstr "สร้างรูปไม่ได้ ลองอีกครั้ง"
+
+#: src/components/status-line.tsx:95
+msgid "The server did not answer. Try again."
+msgstr "เซิร์ฟเวอร์ไม่ตอบ ลองอีกครั้ง"
+
+#: src/components/not-found-page.tsx:22
+msgid "This address has no page."
+msgstr "ไม่มีหน้านี้"
+
+#: src/components/privacy-page.tsx:71
+msgid "To ask a question, or to have a username blocked on this site, <0>open an issue on GitHub</0>. Issues are public."
+msgstr "หากมีคำถาม หรือต้องการให้เว็บนี้ไม่แสดงชื่อผู้ใช้ใด <0>เปิด issue ใน GitHub</0> ทุกคนเห็น issue ได้"
+
+#: src/lib/page-meta.ts:10
+msgid "Type a GitHub username and see the profile as a raked zen garden. Change it, then save it as a GIF or PNG for any use. Free and open source."
+msgstr "พิมพ์ชื่อผู้ใช้ GitHub แล้วดูโปรไฟล์เป็นสวนเซน ปรับแต่งได้ แล้วบันทึกเป็น GIF หรือ PNG ไปใช้ที่ไหนก็ได้ ใช้ฟรีและเปิดโค้ด"
+
+#: src/components/site-footer.tsx:14
+msgid "Uses only public GitHub data. Free and open source."
+msgstr "ใช้เฉพาะข้อมูลสาธารณะของ GitHub ใช้ฟรีและเปิดโค้ด"
+
+#: src/lib/option-fields.ts:116
+msgid "Wall and veranda"
+msgstr "กำแพงและระเบียง"
+
+#: src/lib/option-fields.ts:36
+msgid "Waves (uneri)"
+msgstr "คลื่นโค้ง (uneri)"
+
+#: src/components/privacy-page.tsx:45
+msgid "What stays on your device"
+msgstr "สิ่งที่อยู่ในเครื่องของคุณ"
+
+#: src/components/privacy-page.tsx:19
+msgid "What the site reads"
+msgstr "เว็บนี้อ่านอะไร"
+
+#: src/lib/page-meta.ts:14
+msgid "What this site reads, how long it keeps it, and how to ask for removal."
+msgstr "เว็บนี้อ่านอะไร เก็บนานแค่ไหน และขอลบได้อย่างไร"
+
+#: src/components/privacy-page.tsx:22
+msgid "When someone types a GitHub username, the site reads the public data of that profile from GitHub: the name, the age of the account, the days with activity, and for each public repository its name, stars, commits, dates, and main language."
+msgstr "เมื่อมีคนพิมพ์ชื่อผู้ใช้ GitHub เว็บจะอ่านข้อมูลสาธารณะของโปรไฟล์นั้นจาก GitHub ได้แก่ ชื่อ อายุบัญชี วันที่มีความเคลื่อนไหว และชื่อ จำนวนดาว จำนวน commit วันที่ และภาษาหลักของแต่ละ repo สาธารณะ"
+
+#: src/components/privacy-page.tsx:57
+msgid "Who else is involved"
+msgstr "ผู้เกี่ยวข้องรายอื่น"
+
+#: src/lib/option-fields.ts:130
+msgid "Winter"
+msgstr "หนาว"
+
+#: src/components/profile-steps.tsx:29
+msgid "Workflow text"
+msgstr "ข้อความ workflow"
+
+#: src/components/status-line.tsx:89
+msgid "You asked many times. Try again {wait}."
+msgstr "ขอหลายครั้งเกินไป ลองใหม่{wait}"
+
+#: src/components/privacy-page.tsx:48
+msgid "Your browser draws the garden and makes the pictures. They are not sent to the server. The site sets no cookies of its own and counts no visits."
+msgstr "เบราว์เซอร์ของคุณเป็นผู้วาดสวนและสร้างรูป โดยไม่ส่งรูปไปที่เซิร์ฟเวอร์ เว็บนี้ไม่ตั้งคุกกี้เองและไม่นับผู้เข้าชม"
+
+#: src/components/drawn-garden.tsx:63
+#: src/components/garden-sign.tsx:54
+msgid "Your GitHub, as a zen garden"
+msgstr "GitHub ของคุณในรูปสวนเซน"
+
+#: src/lib/page-meta.ts:9
+msgid "Zen garden banner: your GitHub, as a zen garden"
+msgstr "Zen garden banner: GitHub ของคุณในรูปสวนเซน"
+
+#: src/components/drawn-garden.tsx:56
+msgid "Zen garden of {label}"
+msgstr "สวนเซนของ {label}"
+
+#: src/lib/option-fields.ts:38
+msgid "Zigzag (ajironami)"
+msgstr "ซิกแซก (ajironami)"

@@ -123,6 +123,7 @@ GitHub gives one account 5,000 points an hour, and one lookup costs 1.
 |---|---|
 | Garden requests from one visitor. Files have no limit | 60 a minute |
 | New lookups from one visitor | 10 a minute, 60 an hour |
+| One IPv6 /48, which one customer can hold | 600 requests a minute, 300 new lookups an hour, 3 running |
 | New lookups from everyone | 3,000 an hour |
 | Lookups running at once | 5, and 2 from one visitor |
 

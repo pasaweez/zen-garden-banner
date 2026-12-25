@@ -1,0 +1,477 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-25 12:27+0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ja\n"
+
+#: src/components/status-line.tsx:42
+msgid "{label} has no public repository with commits yet. This garden waits for its first stone."
+msgstr "{label}には、コミットのある公開リポジトリがまだありません。この庭は最初の石を待っています。"
+
+#: src/components/status-line.tsx:48
+msgid "{label}: {stones, plural, one {# stone} other {# stones}}, active on {active, plural, one {# day} other {# days}} in the last year. Point at a stone, or tap it, to see its repository."
+msgstr "{label}: 石{stones, plural, other {#個}}、この一年の活動{active, plural, other {#日}}。石を指すかタップすると、リポジトリが見えます。"
+
+#: src/components/status-line.tsx:64
+msgid "{name}: {commits, plural, one {# commit} other {# commits}}, made {born}, last push {push}, {lang}"
+msgstr "{name}: {commits, plural, other {#コミット}}、作成 {born}、最後のプッシュ {push}、{lang}"
+
+#: src/components/status-line.tsx:78
+msgid "A username has only letters, numbers, and single hyphens, up to 39."
+msgstr "ユーザー名に使えるのは英数字と、連続しないハイフンだけです。39文字までです。"
+
+#: src/components/profile-steps.tsx:14
+#: src/components/save-panel.tsx:90
+msgid "Add to my GitHub profile"
+msgstr "GitHubプロフィールに追加"
+
+#: src/components/how-to-read.tsx:25
+msgid "Age of the account"
+msgstr "アカウントの古さ"
+
+#: src/components/how-to-read.tsx:17
+msgid "Age of the repository"
+msgstr "リポジトリの古さ"
+
+#: src/components/garden-sign.tsx:48
+msgid "An example garden"
+msgstr "見本の庭"
+
+#: src/lib/option-fields.ts:129
+msgid "Autumn"
+msgstr "秋"
+
+#: src/lib/option-fields.ts:40
+msgid "Checks (ichimatsu)"
+msgstr "市松"
+
+#: src/lib/option-fields.ts:112
+msgid "Clipped shrubs"
+msgstr "刈り込み"
+
+#: src/components/privacy-page.tsx:60
+msgid "Cloudflare delivers this site and processes the network addresses of visitors to do so."
+msgstr "このサイトはCloudflareを通して配信されます。そのため、Cloudflareが訪問者のIPアドレスを処理します。"
+
+#: src/components/profile-steps.tsx:85
+msgid "Copied"
+msgstr "コピーしました"
+
+#: src/components/profile-steps.tsx:82
+msgid "Copy"
+msgstr "コピー"
+
+#: src/components/garden-tools.tsx:33
+msgid "Dark"
+msgstr "ダーク"
+
+#: src/components/how-to-read.tsx:29
+msgid "Days with activity in the last year"
+msgstr "この一年の活動日数"
+
+#: src/components/name-form.tsx:40
+msgid "Draw garden"
+msgstr "庭を描く"
+
+#: src/components/save-panel.tsx:119
+msgid "Drawing {percent}"
+msgstr "描いています {percent}"
+
+#: src/lib/option-fields.ts:114
+msgid "Dry stream and bridge"
+msgstr "枯流れと石橋"
+
+#: src/components/garden-sign.tsx:57
+msgid "Every stone is one of your repositories. Rake the sand, pick a season, then save it as a picture for any place you like."
+msgstr "石のひとつひとつが、あなたのリポジトリです。砂紋と季節を選んで、好きな場所で使える画像として保存できます。"
+
+#: src/components/how-to-read.tsx:32
+msgid "Falling leaves"
+msgstr "落ち葉"
+
+#: src/lib/option-fields.ts:26
+msgid "From profile"
+msgstr "プロフィールから"
+
+#: src/components/garden-options.tsx:18
+msgid "Garden options"
+msgstr "庭の設定"
+
+#: src/components/save-panel.tsx:101
+msgid "GIF, dark"
+msgstr "GIF ダーク"
+
+#: src/components/save-panel.tsx:99
+msgid "GIF, light"
+msgstr "GIF ライト"
+
+#: src/components/status-line.tsx:93
+msgid "GitHub did not answer. Try again."
+msgstr "GitHubから応答がありません。もう一度お試しください。"
+
+#: src/components/status-line.tsx:84
+msgid "GitHub has no user named \"{name}\". Organizations do not work."
+msgstr "GitHubに「{name}」というユーザーは見つかりません。Organizationには対応していません。"
+
+#: src/lib/option-fields.ts:68
+msgid "GitHub page"
+msgstr "GitHubの背景"
+
+#: src/components/name-form.tsx:28
+#: src/components/name-form.tsx:29
+msgid "GitHub username"
+msgstr "GitHubユーザー名"
+
+#: src/components/not-found-page.tsx:29
+msgid "Go to the garden"
+msgstr "庭へ行く"
+
+#: src/lib/option-fields.ts:57
+msgid "Groove gap"
+msgstr "溝の間隔"
+
+#: src/lib/option-fields.ts:65
+msgid "Ground"
+msgstr "地面の色"
+
+#: src/components/privacy-page.tsx:32
+msgid "How long it stays"
+msgstr "保存する期間"
+
+#: src/components/how-to-read.tsx:8
+msgid "How to read a garden"
+msgstr "庭の読み方"
+
+#: src/components/profile-steps.tsx:18
+msgid "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
+msgstr "プロフィール用リポジトリ <0>{name}/{name}</0> に <1>.github/workflows/zen-garden.yml</1> を作り、次の内容を貼り付けます。選んだ設定も入っています。"
+
+#: src/components/site-header.tsx:27
+msgid "Language"
+msgstr "言語"
+
+#: src/lib/option-fields.ts:149
+msgid "Large"
+msgstr "大"
+
+#: src/lib/option-fields.ts:136
+msgid "Leaves or snow"
+msgstr "葉や雪"
+
+#: src/components/garden-tools.tsx:30
+msgid "Light"
+msgstr "ライト"
+
+#: src/components/garden-tools.tsx:21
+msgid "Light or dark"
+msgstr "ライトかダーク"
+
+#: src/components/how-to-read.tsx:21
+msgid "Main language"
+msgstr "主な言語"
+
+#: src/components/status-line.tsx:91
+msgid "Many people draw gardens now. Try again {wait}."
+msgstr "ただいま混み合っています。{wait}にもう一度お試しください。"
+
+#: src/lib/option-fields.ts:148
+msgid "Medium"
+msgstr "中"
+
+#: src/components/how-to-read.tsx:16
+#: src/lib/option-fields.ts:103
+msgid "Moss"
+msgstr "苔"
+
+#: src/lib/option-fields.ts:77
+msgid "Most stones"
+msgstr "石の最大数"
+
+#: src/components/garden-tools.tsx:38
+msgid "Move the stones"
+msgstr "石を並べ直す"
+
+#: src/components/status-line.tsx:62
+msgid "no language"
+msgstr "言語なし"
+
+#: src/components/not-found-page.tsx:19
+msgid "Nothing grows here"
+msgstr "ここには何もありません"
+
+#: src/components/how-to-read.tsx:13
+msgid "Number of commits"
+msgstr "コミット数"
+
+#: src/lib/option-fields.ts:157
+msgid "Objects"
+msgstr "添景"
+
+#: src/components/profile-steps.tsx:32
+msgid "Open the Actions tab, pick \"Zen garden\", and press \"Run workflow\". After that it runs once a day. GitHub stops daily runs after 60 days with no activity in the repository. You can turn them on again in the same place."
+msgstr "Actionsタブで「Zen garden」を選び、「Run workflow」を押します。そのあとは1日1回動きます。リポジトリに60日間動きがないと、GitHubが毎日の実行を止めます。同じ場所で再開できます。"
+
+#: src/components/garden-tools.tsx:57
+msgid "Pause"
+msgstr "停止"
+
+#: src/lib/option-fields.ts:37
+msgid "Peaked waves (kataonami)"
+msgstr "片男波"
+
+#: src/lib/option-fields.ts:145
+msgid "Pixel size"
+msgstr "ピクセルの大きさ"
+
+#: src/components/garden-tools.tsx:57
+msgid "Play"
+msgstr "再生"
+
+#: src/components/save-panel.tsx:106
+msgid "PNG, dark"
+msgstr "PNG ダーク"
+
+#: src/components/save-panel.tsx:104
+msgid "PNG, light"
+msgstr "PNG ライト"
+
+#: src/components/privacy-page.tsx:15
+#: src/components/site-footer.tsx:21
+msgid "Privacy"
+msgstr "プライバシー"
+
+#: src/lib/page-meta.ts:13
+msgid "Privacy: Zen garden banner"
+msgstr "プライバシー: Zen garden banner"
+
+#: src/components/profile-steps.tsx:40
+msgid "Put this in your README."
+msgstr "次の内容をREADMEに貼り付けます。"
+
+#: src/components/privacy-page.tsx:68
+msgid "Questions and removal"
+msgstr "お問い合わせと削除"
+
+#: src/components/how-to-read.tsx:24
+#: src/lib/option-fields.ts:32
+msgid "Rake pattern"
+msgstr "砂紋"
+
+#: src/components/opening-garden.tsx:14
+#: src/components/status-line.tsx:34
+msgid "Reading {name}"
+msgstr "{name}を読み込んでいます"
+
+#: src/components/opening-garden.tsx:16
+msgid "Reading the profile"
+msgstr "プロフィールを読み込んでいます"
+
+#: src/components/profile-steps.tsx:41
+msgid "README text"
+msgstr "READMEの内容"
+
+#: src/components/how-to-read.tsx:33
+msgid "Repositories with a recent push"
+msgstr "最近プッシュしたリポジトリ"
+
+#: src/components/garden-options.tsx:50
+msgid "Reset options"
+msgstr "設定を戻す"
+
+#: src/lib/option-fields.ts:46
+msgid "Rings at stones"
+msgstr "石のまわりの輪"
+
+#: src/components/how-to-read.tsx:28
+msgid "Rings in the sand"
+msgstr "石のまわりの輪"
+
+#: src/lib/option-fields.ts:97
+msgid "Round"
+msgstr "丸い石"
+
+#: src/lib/option-fields.ts:155
+msgid "Sand"
+msgstr "砂"
+
+#: src/lib/option-fields.ts:67
+msgid "Sand color"
+msgstr "砂の色"
+
+#: src/lib/option-fields.ts:113
+msgid "Sand cone"
+msgstr "盛り砂"
+
+#: src/components/save-panel.tsx:70
+msgid "Save"
+msgstr "保存"
+
+#: src/components/save-panel.tsx:120
+msgid "Saved {name}"
+msgstr "{name}を保存しました"
+
+#: src/lib/option-fields.ts:39
+msgid "Scales (seigaiha)"
+msgstr "青海波"
+
+#: src/lib/option-fields.ts:125
+#: src/lib/option-fields.ts:158
+msgid "Season"
+msgstr "季節"
+
+#: src/components/profile-steps.tsx:86
+msgid "Select the text and copy it"
+msgstr "文字を選択してコピーしてください"
+
+#: src/components/save-panel.tsx:81
+msgid "Share"
+msgstr "共有"
+
+#: src/lib/option-fields.ts:96
+msgid "Sharp"
+msgstr "角ばった石"
+
+#: src/lib/option-fields.ts:147
+msgid "Small"
+msgstr "小"
+
+#: src/components/site-footer.tsx:24
+msgid "Source code"
+msgstr "ソースコード"
+
+#: src/lib/option-fields.ts:127
+msgid "Spring"
+msgstr "春"
+
+#: src/lib/option-fields.ts:118
+msgid "Stepping stones"
+msgstr "飛石"
+
+#: src/lib/option-fields.ts:115
+msgid "Stone checkerboard"
+msgstr "市松の敷石"
+
+#: src/components/how-to-read.tsx:20
+msgid "Stone groups"
+msgstr "石組"
+
+#: src/lib/option-fields.ts:117
+msgid "Stone lantern"
+msgstr "石灯籠"
+
+#: src/lib/option-fields.ts:94
+msgid "Stone shape"
+msgstr "石の形"
+
+#: src/components/how-to-read.tsx:12
+#: src/lib/option-fields.ts:85
+msgid "Stone size"
+msgstr "石の大きさ"
+
+#: src/lib/option-fields.ts:156
+msgid "Stones"
+msgstr "石"
+
+#: src/lib/option-fields.ts:35
+msgid "Straight (sazanami)"
+msgstr "漣"
+
+#: src/lib/option-fields.ts:128
+msgid "Summer"
+msgstr "夏"
+
+#: src/components/privacy-page.tsx:35
+msgid "The answer from GitHub stays in the memory of the server for up to 1 hour. Your network address also stays in memory for up to 1 hour, to limit how often one visitor can ask. Neither is written to logs or to disk."
+msgstr "GitHubから受け取ったデータは、最長1時間サーバーのメモリに残ります。あなたのIPアドレスも、利用回数を制限するため、最長1時間メモリに残ります。どちらもログやディスクには書き込みません。"
+
+#: src/components/save-panel.tsx:125
+msgid "The browser did not share the file. You can find it in your downloads."
+msgstr "ブラウザで共有できませんでした。ファイルはダウンロードにあります。"
+
+#: src/components/save-panel.tsx:122
+msgid "The picture could not be made. Try again."
+msgstr "画像を作れませんでした。もう一度お試しください。"
+
+#: src/components/status-line.tsx:95
+msgid "The server did not answer. Try again."
+msgstr "サーバーから応答がありません。もう一度お試しください。"
+
+#: src/components/not-found-page.tsx:22
+msgid "This address has no page."
+msgstr "このアドレスにページはありません。"
+
+#: src/components/privacy-page.tsx:71
+msgid "To ask a question, or to have a username blocked on this site, <0>open an issue on GitHub</0>. Issues are public."
+msgstr "質問や、ユーザー名をこのサイトで使えないようにする依頼は、<0>GitHubのissue</0>へお寄せください。issueは公開されます。"
+
+#: src/lib/page-meta.ts:10
+msgid "Type a GitHub username and see the profile as a raked zen garden. Change it, then save it as a GIF or PNG for any use. Free and open source."
+msgstr "GitHubのユーザー名を入力すると、プロフィールが枯山水になります。好みに変えて、GIFやPNGで保存できます。無料のオープンソースです。"
+
+#: src/components/site-footer.tsx:14
+msgid "Uses only public GitHub data. Free and open source."
+msgstr "GitHubの公開データだけを使います。無料のオープンソースです。"
+
+#: src/lib/option-fields.ts:116
+msgid "Wall and veranda"
+msgstr "塀と縁側"
+
+#: src/lib/option-fields.ts:36
+msgid "Waves (uneri)"
+msgstr "うねり"
+
+#: src/components/privacy-page.tsx:45
+msgid "What stays on your device"
+msgstr "端末の中で行うこと"
+
+#: src/components/privacy-page.tsx:19
+msgid "What the site reads"
+msgstr "読み取る情報"
+
+#: src/lib/page-meta.ts:14
+msgid "What this site reads, how long it keeps it, and how to ask for removal."
+msgstr "このサイトが読み取る情報、保存する期間、削除の依頼方法。"
+
+#: src/components/privacy-page.tsx:22
+msgid "When someone types a GitHub username, the site reads the public data of that profile from GitHub: the name, the age of the account, the days with activity, and for each public repository its name, stars, commits, dates, and main language."
+msgstr "GitHubのユーザー名が入力されると、そのプロフィールの公開データをGitHubから読み取ります。名前、アカウントの古さ、活動した日、そして公開リポジトリごとの名前、スター数、コミット数、日付、主な言語です。"
+
+#: src/components/privacy-page.tsx:57
+msgid "Who else is involved"
+msgstr "ほかに関わる事業者"
+
+#: src/lib/option-fields.ts:130
+msgid "Winter"
+msgstr "冬"
+
+#: src/components/profile-steps.tsx:29
+msgid "Workflow text"
+msgstr "ワークフローの内容"
+
+#: src/components/status-line.tsx:89
+msgid "You asked many times. Try again {wait}."
+msgstr "回数が多すぎます。{wait}にもう一度お試しください。"
+
+#: src/components/privacy-page.tsx:48
+msgid "Your browser draws the garden and makes the pictures. They are not sent to the server. The site sets no cookies of its own and counts no visits."
+msgstr "庭を描くのも画像を作るのも、あなたのブラウザです。サーバーには送りません。このサイト自身はCookieを使わず、アクセス数も数えません。"
+
+#: src/components/drawn-garden.tsx:63
+#: src/components/garden-sign.tsx:54
+msgid "Your GitHub, as a zen garden"
+msgstr "あなたのGitHubを枯山水に"
+
+#: src/lib/page-meta.ts:9
+msgid "Zen garden banner: your GitHub, as a zen garden"
+msgstr "Zen garden banner: あなたのGitHubを枯山水に"
+
+#: src/components/drawn-garden.tsx:56
+msgid "Zen garden of {label}"
+msgstr "{label}の枯山水"
+
+#: src/lib/option-fields.ts:38
+msgid "Zigzag (ajironami)"
+msgstr "網代波"

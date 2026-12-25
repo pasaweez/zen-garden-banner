@@ -85,15 +85,26 @@ Write them as `name=value` with `&` between them.
 
 ![A garden at night with a dry stream, a bridge, a lit lantern and autumn shrubs](docs/autumn.gif)
 
-## Run the web page on your machine
+## The website
 
-The page lets you change the options and see the result. It needs Node 24 or newer, and nothing to install.
+`apps/web` is a page where you type a username, change the garden, and save it as a GIF or PNG for any use. It is in English, Thai, and Japanese. `server.mjs` sends the page and reads the profile from GitHub. It needs Node 24 and pnpm:
 
 ```sh
-GITHUB_TOKEN=$(gh auth token) node server.mjs
+pnpm install
+echo "GITHUB_TOKEN=$(gh auth token)" > .env
+pnpm dev
 ```
 
-Open http://localhost:4810. The server answers only your own machine. Run the tests with `node test.mjs`.
+Open http://localhost:5173. The server answers only your own machine.
+
+| Command | What it does |
+|---|---|
+| `pnpm build` | Builds the site into `apps/web/dist` |
+| `pnpm check` | Types, lint, format, and all tests without a browser |
+| `pnpm test:e2e` | Browser tests on the built site, with a fake GitHub |
+| `pnpm --filter @zen/web extract` | Reads new texts into the translation files |
+
+The plan and the reasons are in [specs/website](specs/website/spec.md).
 
 ## Limits
 

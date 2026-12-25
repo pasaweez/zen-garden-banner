@@ -1,0 +1,5 @@
+dist
+dist-ssr
+src/routeTree.gen.ts
+test-results
+playwright-report
