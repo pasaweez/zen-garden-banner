@@ -1,1 +1,31 @@
-{ "name": "zen-garden-banner", "private": true, "type": "module", "license": "MIT", "scripts": { "test": "node test.mjs", "start": "node server.mjs" } }
+{
+  "name": "zen-garden-banner",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "prettier": {
+    "singleQuote": true
+  },
+  "scripts": {
+    "dev": "pnpm --parallel \"/^dev:/\"",
+    "dev:api": "node --env-file-if-exists=.env server.mjs",
+    "dev:web": "pnpm --filter @zen/web dev",
+    "build": "pnpm --filter @zen/web build",
+    "start": "node server.mjs",
+    "test": "node test.mjs && node --test server.test.mjs && pnpm --filter @zen/web test",
+    "test:e2e": "pnpm --filter @zen/web test:e2e",
+    "typecheck": "pnpm --filter @zen/web typecheck",
+    "lint": "oxlint apps server.mjs limits.mjs server.test.mjs",
+    "format": "prettier --write apps server.mjs limits.mjs server.test.mjs .github",
+    "format:check": "prettier --check apps server.mjs limits.mjs server.test.mjs .github",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
+  },
+  "devDependencies": {
+    "oxlint": "1.98.0",
+    "prettier": "^3"
+  }
+}

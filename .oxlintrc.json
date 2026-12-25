@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc", "unicorn", "import", "react", "jsx-a11y"],
+  "ignorePatterns": ["**/routeTree.gen.ts", "**/dist/**", "**/dist-ssr/**"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "no-empty": "error",
+    "no-var": "error",
+    "prefer-const": "error"
+  }
+}
