@@ -11,7 +11,7 @@ The GitHub Action (`v1`) keeps working as it does today.
 ## Not in this work
 
 - Accounts, saved gardens, a gallery, or a database.
-- Picture sizes for other sites. The picture is the 840 x 324 banner. Add a size when someone asks for one.
+- Picture sizes for other sites. The picture is the 840 x 324 banner. Add a size when someone asks for one. Someone did: see [picture sizes](../picture-sizes/spec.md).
 - A server that makes pictures. The browser makes them.
 
 ## Decisions by the owner

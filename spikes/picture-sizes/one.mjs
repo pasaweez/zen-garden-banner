@@ -1,0 +1,12 @@
+import * as M from './garden.js';
+import {FULL} from './profiles.mjs';
+import * as P from './png.mjs';
+const [w,h,c,mode,all]=process.argv.slice(2);
+const o=all==='all'?{...M.DEF,river:true,frame:true,lantern:true,steps:true,checker:true}:M.DEF;
+const v=mode==='default'?undefined:{w:+w,h:+h,c:+c,mode};
+let t=performance.now();M.garden(FULL,o,v);const g=performance.now()-t;
+const t0=performance.now();let last=t0,gap=0;const mark=()=>{const n=performance.now();gap=Math.max(gap,n-last);last=n};
+const b=await M.gif(FULL,o,'light',mark,120,v);mark();const ms=last-t0;
+const rss=process.resourceUsage().maxRSS;
+const png=P.encode(P.render(FULL,o,'light',v)).length;
+console.log(JSON.stringify({ms,gap,g,gif:b.length,png,rss}));
