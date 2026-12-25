@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zen garden banner</title>
+<style>
+.zg{--fg:var(--foreground,#1f2328);--mut:var(--muted-foreground,#6b7280);--ln:var(--border,#d5d8dd);--cd:var(--card,transparent);color:var(--fg);font:14px/1.5 var(--font-sans,system-ui,sans-serif);max-width:1100px;margin:0 auto}
+.zg *{box-sizing:border-box}
+.zg canvas{display:block;width:100%;image-rendering:pixelated;border-radius:6px}
+.zg .view{position:relative;margin-bottom:10px}
+.zg .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.zg button,.zg select{font:inherit;color:inherit;background:var(--cd);border:1px solid var(--ln);border-radius:6px;padding:5px 10px;min-height:34px}
+.zg select option{color:#111;background:#fff}
+.zg form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.zg form label{min-height:0}.zg form input{font:inherit;font-size:16px;color:inherit;background:var(--cd);border:1px solid var(--ln);border-radius:6px;padding:4px 10px;min-height:34px;width:190px}.zg #msg:not(:empty){margin:0 0 10px}.zg #msg.err{color:var(--destructive,#c0392b)}.zg button{cursor:pointer}.zg button.main{background:var(--fg);color:var(--background,#fff);border-color:var(--fg)}
+.zg button:disabled{opacity:.5;cursor:default}
+.zg :focus-visible{outline:2px solid var(--ring,#3b82f6);outline-offset:2px}
+.zg .panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 26px;border-top:1px solid var(--ln);padding-top:14px}
+.zg fieldset{border:0;margin:0;padding:0;min-width:0}.zg legend{font-weight:600;padding:0;margin-bottom:6px}
+.zg label{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px}
+.zg label select{max-width:62%}.zg label input[type=range]{width:50%;min-width:0}
+.zg label.ck{justify-content:flex-start}.zg input{accent-color:var(--fg)}
+.zg small{color:var(--mut)}.zg #tip{min-height:21px;color:var(--mut)}
+.zg #out{display:grid;gap:10px;margin:0 0 14px}.zg #out img{width:100%;border-radius:6px}.zg #out a{color:inherit}
+.zg #add{border-top:1px solid var(--ln);padding:14px 0;margin-top:4px}.zg #add ol{padding-left:20px;margin:0}.zg #add li{margin-bottom:12px}.zg pre{overflow-x:auto;border:1px solid var(--ln);border-radius:6px;padding:10px;margin:6px 0;font:12px/1.5 var(--font-mono,ui-monospace,monospace)}
+</style></head><body><div class="zg">
+<div class="bar"><form id="f"><label for="who">GitHub username</label><input id="who" list="ex" autocomplete="off" autocapitalize="none" spellcheck="false" required><datalist id="ex"><option>pasaweez<option>torvalds<option>sindresorhus<option>gaearon</datalist><button class="main" id="go">Draw garden</button></form><button id="play"></button><button id="shuffle">Move the stones</button><button id="reset">Reset options</button><button id="gif">Make both GIFs</button><button id="show" aria-expanded="false" aria-controls="add">Add to my profile</button></div>
+<div id="msg" role="status"></div>
+<div class="view"><canvas id="light" role="img" aria-label="Zen garden, light theme"></canvas></div>
+<div class="view"><canvas id="dark" role="img" aria-label="Zen garden, dark theme"></canvas></div>
+<div id="tip" aria-live="polite"></div><div id="out"></div>
+<div id="add" hidden><ol>
+<li>In your profile repository <b id="repo"></b>, make the file <code>.github/workflows/zen-garden.yml</code> with this text. It has the options you picked. <button data-copy="yml">Copy</button><pre id="yml"></pre></li>
+<li>Open the Actions tab, pick "Zen garden", and press "Run workflow". After that it runs once a day. GitHub stops daily runs after 60 days with no activity in the repository. You can turn them on again in the same place.</li>
+<li>Put this in your README. <button data-copy="html">Copy</button><pre id="html"></pre></li></ol></div>
+<div class="panel" id="panel"></div>
+</div>
+<script type="module">
+import{DEF,LOOP,garden,palette,gif,formatOptions}from'./garden.js';
+const $=i=>document.getElementById(i),o={...DEF},THEMES=['light','dark'],TIP='Point at a stone, or tap it, to see its repository.';
+let user={label:'',age:0,active:0,repos:[]},ask=0,G,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),at=1.4;
+async function load(name){name=name.trim().replace(/^@|^https?:\/\/github\.com\//i,'').replace(/\/.*$/,'');$('who').value=name;const me=++ask,m=$('msg');m.className='';m.textContent=`Reading ${name}`;$('go').disabled=true;
+ try{const r=await fetch('api/garden?u='+encodeURIComponent(name)),j=await r.json();if(me!==ask)return;if(!r.ok)throw Error(j.error);
+  user=j;o.salt=0;$('who').value=j.label;$('out').innerHTML='';build();history.replaceState(null,'','?u='+j.label);m.textContent=j.repos.length?`${j.label}: ${j.repos.length} stones, active on ${j.active} days in the last year`:`${j.label} has no public repository with commits yet. This garden waits for its first stone.`}
+ catch(e){if(me!==ask)return;m.className='err';m.textContent=e instanceof TypeError?'The server did not answer. Try again.':e.message}
+ finally{if(me===ask)$('go').disabled=false}}
+$('f').onsubmit=e=>{e.preventDefault();load($('who').value)};
+const A=['auto','From profile'];
+const UI=[['Sand',[['rake','Rake pattern',[A,['line','Straight (sazanami)'],['wave','Waves (uneri)'],['katao','Peaked waves (kataonami)'],['ajiro','Zigzag (ajironami)'],['seigaiha','Scales (seigaiha)'],['check','Checks (ichimatsu)']]],['gap','Groove gap',9,21,3],['rings','Rings at stones',[A,...[0,2,3,4,5,6,7,9].map(n=>[n,n])]],['bg','Ground',[['sand','Sand'],['github','GitHub page']]]]],
+['Stones and moss',[['max','Most stones',1,15,1],['size','Stone size (%)',60,150,10],['shape','Stone shape',[['rock','Sharp'],['round','Round']]],['moss','Moss (%)',0,250,25]]],
+['Garden objects',[['shrub','Clipped shrubs'],['cone','Sand cone'],['river','Dry stream and bridge'],['checker','Stone checkerboard'],['frame','Wall and veranda'],['lantern','Stone lantern'],['steps','Stepping stones']]],
+['Season',[['season','Season',[['spring','Spring'],['summer','Summer'],['autumn','Autumn'],['winter','Winter']]],['leaves','Leaves or snow (%)',0,300,25],['px','Pixel size',[[2,'Small'],[3,'Medium'],[4,'Large']]]]]];
+function panel(){$('panel').innerHTML='';for(const[t,rows]of UI){const f=document.createElement('fieldset');f.innerHTML=`<legend>${t}</legend>`;for(const[k,name,a,b,st]of rows){const l=document.createElement('label');let e;
+ if(Array.isArray(a)){e=document.createElement('select');a.forEach(([v,n])=>e.add(new Option(n,v)));e.value=o[k];e.onchange=()=>{o[k]=k==='px'?+e.value:e.value;build()};l.append(name,e)}
+ else if(a===undefined){e=document.createElement('input');e.type='checkbox';e.checked=o[k];l.className='ck';e.onchange=()=>{o[k]=e.checked;build()};l.append(e,name)}
+ else{e=document.createElement('input');e.type='range';e.min=a;e.max=b;e.step=st;e.value=o[k];e.oninput=()=>{o[k]=+e.value;build()};l.append(name,e)}
+ f.append(l)}$('panel').append(f)}}
+let pals,imgs={},buf;
+function build(){G=garden(user,o);pals={light:palette('light',o),dark:palette('dark',o)};for(const k of THEMES){const c=$(k);c.width=G.W;c.height=G.H;imgs[k]=c.getContext('2d').createImageData(G.W,G.H)}buf=null;paint();snippets()}
+function paint(){for(const k of THEMES){buf=G.frame(at,k==='dark',buf);const d=imgs[k].data,p=pals[k];for(let i=0;i<buf.length;i++){const c=p[buf[i]],j=i*4;d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2];d[j+3]=255}$(k).getContext('2d').putImageData(imgs[k],0,0)}}
+function snippets(){const n=user.label||'USER',opt=formatOptions(o),raw=`https://raw.githubusercontent.com/${n}/${n}/zen-garden`;$('repo').textContent=`${n}/${n}`;
+ $('yml').textContent=`name: Zen garden
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: pasaweez/zen-garden-banner@v1
+${opt?`        with:\n          options: ${opt}\n`:''}`;
+ $('html').textContent=`<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${raw}/dark-still.gif">
+  <source media="(prefers-reduced-motion: reduce)" srcset="${raw}/light-still.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="${raw}/dark.gif">
+  <img alt="A zen garden drawn from my GitHub profile" src="${raw}/light.gif">
+</picture>
+`}
+let last=0;function loop(n){if(run&&n-last>=100){last=n;at=(n-t0)/1000%LOOP;paint()}requestAnimationFrame(loop)}
+const btn=()=>$('play').textContent=run?'Pause':'Play';$('play').onclick=()=>{run=!run;btn()};
+$('shuffle').onclick=()=>{o.salt++;build()};$('reset').onclick=()=>{Object.assign(o,DEF);panel();build()};
+$('show').onclick=()=>{const h=$('add').hidden=!$('add').hidden;$('show').setAttribute('aria-expanded',!h)};
+for(const b of document.querySelectorAll('[data-copy]'))b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Copied'}catch{b.textContent='Select the text and copy it'}setTimeout(()=>b.textContent='Copy',2000)};
+const n1=(n,w)=>`${n} ${w}${n===1?'':'s'}`,ago=d=>d<1?'today':d<60?n1(Math.round(d),'day'):d<730?n1(Math.round(d/30),'month'):n1(Math.round(d/365),'year');
+for(const k of THEMES)$(k).onpointermove=$(k).onpointerdown=e=>{const r=e.target.getBoundingClientRect(),n=G.hit[(Math.min(G.H-1,Math.max(0,(e.clientY-r.top)/r.height*G.H|0)))*G.W+Math.min(G.W-1,Math.max(0,(e.clientX-r.left)/r.width*G.W|0))],s=G.S[n];$('tip').textContent=s?`${s.name}: ${s.commits.toLocaleString('en')} commits, age ${ago(s.born)}, last push ${ago(s.push)}, ${s.lang}`:TIP};
+$('gif').onclick=async()=>{const b=$('gif'),u=user,op={...o};b.disabled=true;$('out').innerHTML='';try{for(const[i,th]of THEMES.entries()){const d=await gif(u,op,th,f=>{b.textContent=`Drawing ${Math.round((i+f)*50)}%`;return new Promise(r=>setTimeout(r))});const url=URL.createObjectURL(new Blob([d],{type:'image/gif'})),a=document.createElement('a');a.href=url;a.download=`zen-garden-${u.label}-${th}.gif`;a.textContent=`Save the ${th} GIF (${(d.length/1e6).toFixed(2)} MB)`;const m=new Image;m.src=url;m.alt=`Zen garden, ${th} theme`;$('out').append(a,m)}}catch(e){$('out').textContent='Could not make the GIF: '+e.message}b.disabled=false;b.textContent='Make both GIFs'};
+$('tip').textContent=TIP;btn();panel();build();requestAnimationFrame(loop);load(new URLSearchParams(location.search).get('u')||'pasaweez');
+</script></body></html>

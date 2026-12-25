@@ -1,0 +1,5 @@
+.env
+node_modules/
+scratch/
+.claude/settings.local.json
+CLAUDE.local.md
