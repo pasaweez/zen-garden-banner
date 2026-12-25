@@ -1,2 +1,7 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router';
-export const Route=createRootRoute({component:Outlet,notFoundComponent:()=><p>404</p>});
+import { NotFoundPage } from '@/components/not-found-page';
+
+export const Route = createRootRoute({
+  component: Outlet,
+  notFoundComponent: NotFoundPage,
+});
