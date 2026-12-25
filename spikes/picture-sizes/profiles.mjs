@@ -1,0 +1,4 @@
+export const EXAMPLE={label:'sparse',age:2,active:60,repos:[{name:'moss-path',stars:9,commits:260,born:600,push:2,lang:'TypeScript'},{name:'koi-pond',stars:2,commits:70,born:300,push:33,lang:'Go'}]};
+const names=['moss-path','paper-lantern','tea-house','slow-clock','rain-chain','stone-bridge','koi-pond','wind-bell','pine-gate','fern-well','dry-river','plum-wall','crane-step','reed-boat','snow-cup'];
+const langs=['TypeScript','TypeScript','TypeScript','TypeScript','TypeScript','Go','Go','Go','Rust','Rust','Rust','Python','Python','Shell','CSS'];
+export const FULL={label:'full',age:7,active:210,repos:names.map((name,i)=>({name,stars:90-i*5,commits:[900,320,210,120,80,640,150,420,300,60,45,500,90,30,200][i],born:2600-i*140,push:[2,20,5,60,200,6,33,1,400,12,80,3,150,500,9][i],lang:langs[i]}))};

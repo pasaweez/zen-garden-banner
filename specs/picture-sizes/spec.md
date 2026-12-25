@@ -1,0 +1,75 @@
+# Picture sizes and sharper files
+
+Status: draft, waits for the owner.
+
+## Goal
+
+A visitor picks a picture size for the place they post it, and how sharp the file is. LinkedIn comes first.
+
+The owner asked for this on 2026-12-25: choose the export size for LinkedIn and other social sites, and make the picture clearer or let people choose the resolution. The [website spec](../website/spec.md) said to add a size when someone asks for one.
+
+## What visitors get
+
+Two choices in the Save panel, above the four save buttons.
+
+**Size**
+
+| Name | Pixels at 1x | Files | For |
+|---|---|---|---|
+| Banner (default) | 840 x 324 | GIF, PNG | GitHub, as today |
+| LinkedIn cover | 1584 x 396 | PNG only | The cover of a personal profile. LinkedIn takes JPG or PNG there, and no GIF |
+| Post | 1200 x 630 | GIF, PNG | A LinkedIn post, and the picture of a shared link |
+
+**Sharpness**: 1x, 2x, 3x. The default is 2x. The panel shows the result, such as "3168 x 792 pixels".
+
+- For LinkedIn cover, the two GIF buttons are off, with one line that says why.
+- The garden on the screen changes to the chosen size, so it still shows what the visitor saves.
+- File names hold the size and sharpness: `zen-garden-<name>-linkedin-cover-2x-dark.png`.
+- A new size or sharpness clears the ready file, as an option change does today.
+
+Sizes and rules come from the [platform notes](../../spikes/picture-sizes/platforms.md). Of 11 export tools, 8 have a scale choice and 3 have platform sizes ([notes](../../spikes/picture-sizes/export-ui.md)).
+
+## How it draws
+
+- **More sand, same garden.** The 840 x 324 garden stays whole in the middle. The raked sand and the leaves go on to the edges. Stones are never cropped or stretched.
+- **Whole-number cells.** A garden pixel becomes a square of `c` output pixels. `c` is the largest whole number for which the garden fits the size at 1x, times the sharpness. If no whole number of cells fills the size, the last cell is cut.
+- **Sharpness does not change the art.** "Pixel size" in the Season tab still does. It is a style: it also changes the width of the grooves.
+
+`garden()` and `gif()` take one more optional argument, the view: `{ w, h, c }`. Without it, they make the same bytes as today.
+
+Size and sharpness are not garden options. They stay out of `DEF`, `parseOptions`, and `?o=`. `parseOptions` stops on a name it does not know, and "Add to my GitHub profile" copies the options into a workflow that uses `@v1`. A new option there would break that workflow.
+
+The spike has working code: 16 lines added and 12 removed in `garden.js`. Its default GIFs had the same bytes in 40 cases.
+
+## Not in this work
+
+| Left out | Add it when |
+|---|---|
+| Square and story sizes | The owner wants them. More sand leaves these mostly empty. They need a second layout, and the spike shows the river on top of stones there |
+| LinkedIn Page cover, 1512 x 256 | Someone needs it. It is less high than the garden, so it needs a second layout too |
+| X header, 1500 x 500 | Its size is confirmed on X's own page. The research saw only a search summary |
+| Typing any width and height | Someone needs a size that is not in the list |
+| Sizes in the GitHub Action | Someone asks. GitHub shows the banner |
+| Video | A test shows that a GIF does not move in a LinkedIn post, and the owner wants it to |
+| Web Worker | The freeze in a phone browser is over 1 second |
+
+## Not known yet
+
+- **Is it sharper on LinkedIn?** LinkedIn may resize and compress the upload. Only an upload shows the result.
+- **Does a GIF move in a LinkedIn post?** No official page says so. The help page also gives a limit of "500 frames or 36,152,320 pixels". If that counts all 120 frames together, Post is over the limit at 1x (90,720,000). Banner fits at 1x (32,659,200) but not at 2x.
+- **What does the profile photo hide?** LinkedIn gives no numbers. The garden may need to move to the right.
+
+The owner's test upload answers these. Then this spec changes if it must.
+
+## Checks
+
+- Default GIFs from `garden.js` have the same bytes before and after: light and dark, moving and still.
+- `node test.mjs`: for each size at 1x and 2x, the GIF header has the exact pixels.
+- Site test: LinkedIn cover turns the GIF buttons off, the file name is right, and a new size takes Share away.
+- Browser test: the saved PNG of LinkedIn cover at 2x is 3168 x 792.
+- Look at each size on a desktop and at 320 px wide, in three languages.
+
+## Order
+
+1. [Draw any size](issues/01-draw-any-size.md)
+2. [Choose size and sharpness](issues/02-choose-size.md)
