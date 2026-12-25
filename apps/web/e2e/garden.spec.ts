@@ -112,6 +112,41 @@ test('the garden fits the window and stays in every language', async ({
   await expect(page.locator('canvas')).not.toBeInViewport({ ratio: 1 });
 });
 
+test('no text is cut on a narrow phone', async ({ page }) => {
+  // Text in a form field that is wider than the field.
+  const cut = () =>
+    page.evaluate(() => {
+      const pen = document.createElement('canvas').getContext('2d')!;
+      return [...document.querySelectorAll('input, select')].flatMap((el) => {
+        const field = el as HTMLInputElement | HTMLSelectElement;
+        const style = getComputedStyle(field);
+        const room =
+          field.clientWidth -
+          parseFloat(style.paddingLeft) -
+          parseFloat(style.paddingRight);
+        pen.font = style.font;
+        const texts =
+          field instanceof HTMLSelectElement
+            ? [...field.options].map((option) => option.text)
+            : [field.placeholder];
+        return texts.filter((text) => pen.measureText(text).width > room + 1);
+      });
+    });
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ['/', '/th/', '/ja/']) {
+    await page.goto(path);
+    expect(await cut()).toEqual([]);
+    await page.goto(`${path}?u=stone-friend`);
+    await expect(page.getByRole('combobox').first()).toBeVisible();
+    for (const tab of await page.getByRole('tab').all()) {
+      await tab.click();
+      expect(await cut()).toEqual([]);
+      expect(await overflow(page)).toBe(0);
+    }
+  }
+});
+
 test('the saved files hold the garden on the screen', async ({ page }) => {
   const profile = await draw(page, 'stone-friend');
   await chooseAutumn(page);

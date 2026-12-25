@@ -2,6 +2,8 @@
 
 Turn a GitHub profile into a zen garden. Each stone is one of your repositories. You get a GIF for light pages and a GIF for dark pages.
 
+Try it with any username at [zen-garden-banner.helix-code-labs.com](https://zen-garden-banner.helix-code-labs.com). To keep it fresh on your profile, use the GitHub Action below.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.gif">
   <img alt="Pixel art of a raked zen garden with three groups of stones and falling leaves" src="docs/light.gif">
@@ -87,7 +89,7 @@ Write them as `name=value` with `&` between them.
 
 ## The website
 
-`apps/web` is a page where you type a username, change the garden, and save it as a GIF or PNG for any use. It is in English, Thai, and Japanese. `server.mjs` sends the page and reads the profile from GitHub. It needs Node 24 and pnpm:
+`apps/web` is the code of [the website](https://zen-garden-banner.helix-code-labs.com), where you type a username, change the garden, and save it as a GIF or PNG for any use. It is in English, Thai, and Japanese. `server.mjs` sends the page and reads the profile from GitHub. It needs Node 24 and pnpm:
 
 ```sh
 pnpm install
