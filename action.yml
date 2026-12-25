@@ -1,0 +1,19 @@
+name: Zen garden banner
+description: Turn your GitHub profile into a zen garden banner. Draws a light and a dark GIF and saves them on a branch.
+branding: { icon: sun, color: green }
+inputs:
+  github_user_name:
+    description: Whose garden to draw.
+    default: ${{ github.repository_owner }}
+  options:
+    description: "Garden options, for example: season=autumn&river=true"
+    default: ''
+  branch:
+    description: Branch that holds only the garden pictures. It is replaced on every run.
+    default: zen-garden
+  token:
+    description: Token that reads the profile and writes the branch.
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: action.mjs

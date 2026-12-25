@@ -1,0 +1,16 @@
+name: Test
+on: pull_request
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node test.mjs
+      # Runs the real action. It writes the zen-garden branch of this repository.
+      - uses: ./
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        with: { options: season=autumn }
