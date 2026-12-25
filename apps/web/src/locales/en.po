@@ -23,8 +23,8 @@ msgstr "{name}: {commits, plural, one {# commit} other {# commits}}, made {born}
 msgid "A username has only letters, numbers, and single hyphens, up to 39."
 msgstr "A username has only letters, numbers, and single hyphens, up to 39."
 
-#: src/components/profile-steps.tsx:14
-#: src/components/save-panel.tsx:90
+#: src/components/profile-steps.tsx:17
+#: src/components/save-panel.tsx:93
 msgid "Add to my GitHub profile"
 msgstr "Add to my GitHub profile"
 
@@ -56,11 +56,11 @@ msgstr "Clipped shrubs"
 msgid "Cloudflare delivers this site and processes the network addresses of visitors to do so."
 msgstr "Cloudflare delivers this site and processes the network addresses of visitors to do so."
 
-#: src/components/profile-steps.tsx:85
+#: src/components/profile-steps.tsx:88
 msgid "Copied"
 msgstr "Copied"
 
-#: src/components/profile-steps.tsx:82
+#: src/components/profile-steps.tsx:85
 msgid "Copy"
 msgstr "Copy"
 
@@ -76,7 +76,7 @@ msgstr "Days with activity in the last year"
 msgid "Draw garden"
 msgstr "Draw garden"
 
-#: src/components/save-panel.tsx:119
+#: src/components/save-panel.tsx:122
 msgid "Drawing {percent}"
 msgstr "Drawing {percent}"
 
@@ -100,11 +100,11 @@ msgstr "From profile"
 msgid "Garden options"
 msgstr "Garden options"
 
-#: src/components/save-panel.tsx:101
+#: src/components/save-panel.tsx:104
 msgid "GIF, dark"
 msgstr "GIF, dark"
 
-#: src/components/save-panel.tsx:99
+#: src/components/save-panel.tsx:102
 msgid "GIF, light"
 msgstr "GIF, light"
 
@@ -145,7 +145,7 @@ msgstr "How long it stays"
 msgid "How to read a garden"
 msgstr "How to read a garden"
 
-#: src/components/profile-steps.tsx:18
+#: src/components/profile-steps.tsx:21
 msgid "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
 msgstr "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
 
@@ -210,7 +210,7 @@ msgstr "Number of commits"
 msgid "Objects"
 msgstr "Objects"
 
-#: src/components/profile-steps.tsx:32
+#: src/components/profile-steps.tsx:35
 msgid "Open the Actions tab, pick \"Zen garden\", and press \"Run workflow\". After that it runs once a day. GitHub stops daily runs after 60 days with no activity in the repository. You can turn them on again in the same place."
 msgstr "Open the Actions tab, pick \"Zen garden\", and press \"Run workflow\". After that it runs once a day. GitHub stops daily runs after 60 days with no activity in the repository. You can turn them on again in the same place."
 
@@ -230,11 +230,11 @@ msgstr "Pixel size"
 msgid "Play"
 msgstr "Play"
 
-#: src/components/save-panel.tsx:106
+#: src/components/save-panel.tsx:109
 msgid "PNG, dark"
 msgstr "PNG, dark"
 
-#: src/components/save-panel.tsx:104
+#: src/components/save-panel.tsx:107
 msgid "PNG, light"
 msgstr "PNG, light"
 
@@ -244,10 +244,10 @@ msgid "Privacy"
 msgstr "Privacy"
 
 #: src/lib/page-meta.ts:13
-msgid "Privacy: Zen garden banner"
-msgstr "Privacy: Zen garden banner"
+msgid "Privacy: ZEN Garden Banner"
+msgstr "Privacy: ZEN Garden Banner"
 
-#: src/components/profile-steps.tsx:40
+#: src/components/profile-steps.tsx:43
 msgid "Put this in your README."
 msgstr "Put this in your README."
 
@@ -269,7 +269,7 @@ msgstr "Reading {name}"
 msgid "Reading the profile"
 msgstr "Reading the profile"
 
-#: src/components/profile-steps.tsx:41
+#: src/components/profile-steps.tsx:44
 msgid "README text"
 msgstr "README text"
 
@@ -305,11 +305,11 @@ msgstr "Sand color"
 msgid "Sand cone"
 msgstr "Sand cone"
 
-#: src/components/save-panel.tsx:70
+#: src/components/save-panel.tsx:73
 msgid "Save"
 msgstr "Save"
 
-#: src/components/save-panel.tsx:120
+#: src/components/save-panel.tsx:123
 msgid "Saved {name}"
 msgstr "Saved {name}"
 
@@ -322,11 +322,11 @@ msgstr "Scales (seigaiha)"
 msgid "Season"
 msgstr "Season"
 
-#: src/components/profile-steps.tsx:86
+#: src/components/profile-steps.tsx:89
 msgid "Select the text and copy it"
 msgstr "Select the text and copy it"
 
-#: src/components/save-panel.tsx:81
+#: src/components/save-panel.tsx:84
 msgid "Share"
 msgstr "Share"
 
@@ -387,11 +387,11 @@ msgstr "Summer"
 msgid "The answer from GitHub stays in the memory of the server for up to 1 hour. Your network address also stays in memory for up to 1 hour, to limit how often one visitor can ask. Neither is written to logs or to disk."
 msgstr "The answer from GitHub stays in the memory of the server for up to 1 hour. Your network address also stays in memory for up to 1 hour, to limit how often one visitor can ask. Neither is written to logs or to disk."
 
-#: src/components/save-panel.tsx:125
+#: src/components/save-panel.tsx:128
 msgid "The browser did not share the file. You can find it in your downloads."
 msgstr "The browser did not share the file. You can find it in your downloads."
 
-#: src/components/save-panel.tsx:122
+#: src/components/save-panel.tsx:125
 msgid "The picture could not be made. Try again."
 msgstr "The picture could not be made. Try again."
 
@@ -447,7 +447,7 @@ msgstr "Who else is involved"
 msgid "Winter"
 msgstr "Winter"
 
-#: src/components/profile-steps.tsx:29
+#: src/components/profile-steps.tsx:32
 msgid "Workflow text"
 msgstr "Workflow text"
 
@@ -465,8 +465,8 @@ msgid "Your GitHub, as a zen garden"
 msgstr "Your GitHub, as a zen garden"
 
 #: src/lib/page-meta.ts:9
-msgid "Zen garden banner: your GitHub, as a zen garden"
-msgstr "Zen garden banner: your GitHub, as a zen garden"
+msgid "ZEN Garden Banner: your GitHub, as a zen garden"
+msgstr "ZEN Garden Banner: your GitHub, as a zen garden"
 
 #: src/components/drawn-garden.tsx:56
 msgid "Zen garden of {label}"

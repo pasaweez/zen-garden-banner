@@ -80,7 +80,7 @@ writeFileSync(
   'dist/404.html',
   withAssets(
     template
-      .replace('<!--head-->', '<title>Zen garden banner</title>')
+      .replace('<!--head-->', '<title>ZEN Garden Banner</title>')
       .replace('<!--app-->', ''),
   ),
 );

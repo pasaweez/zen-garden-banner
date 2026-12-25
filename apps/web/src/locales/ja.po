@@ -23,8 +23,8 @@ msgstr "{name}: {commits, plural, other {#コミット}}、作成 {born}、最�
 msgid "A username has only letters, numbers, and single hyphens, up to 39."
 msgstr "ユーザー名に使えるのは英数字と、連続しないハイフンだけです。39文字までです。"
 
-#: src/components/profile-steps.tsx:14
-#: src/components/save-panel.tsx:90
+#: src/components/profile-steps.tsx:17
+#: src/components/save-panel.tsx:93
 msgid "Add to my GitHub profile"
 msgstr "GitHubプロフィールに追加"
 
@@ -56,11 +56,11 @@ msgstr "刈り込み"
 msgid "Cloudflare delivers this site and processes the network addresses of visitors to do so."
 msgstr "このサイトはCloudflareを通して配信されます。そのため、Cloudflareが訪問者のIPアドレスを処理します。"
 
-#: src/components/profile-steps.tsx:85
+#: src/components/profile-steps.tsx:88
 msgid "Copied"
 msgstr "コピーしました"
 
-#: src/components/profile-steps.tsx:82
+#: src/components/profile-steps.tsx:85
 msgid "Copy"
 msgstr "コピー"
 
@@ -76,7 +76,7 @@ msgstr "この一年の活動日数"
 msgid "Draw garden"
 msgstr "庭を描く"
 
-#: src/components/save-panel.tsx:119
+#: src/components/save-panel.tsx:122
 msgid "Drawing {percent}"
 msgstr "描いています {percent}"
 
@@ -100,11 +100,11 @@ msgstr "プロフィールから"
 msgid "Garden options"
 msgstr "庭の設定"
 
-#: src/components/save-panel.tsx:101
+#: src/components/save-panel.tsx:104
 msgid "GIF, dark"
 msgstr "GIF ダーク"
 
-#: src/components/save-panel.tsx:99
+#: src/components/save-panel.tsx:102
 msgid "GIF, light"
 msgstr "GIF ライト"
 
@@ -145,7 +145,7 @@ msgstr "保存する期間"
 msgid "How to read a garden"
 msgstr "庭の読み方"
 
-#: src/components/profile-steps.tsx:18
+#: src/components/profile-steps.tsx:21
 msgid "In your profile repository <0>{name}/{name}</0>, make the file <1>.github/workflows/zen-garden.yml</1> with this text. It has the options you picked."
 msgstr "プロフィール用リポジトリ <0>{name}/{name}</0> に <1>.github/workflows/zen-garden.yml</1> を作り、次の内容を貼り付けます。選んだ設定も入っています。"
 
@@ -210,7 +210,7 @@ msgstr "コミット数"
 msgid "Objects"
 msgstr "添景"
 
-#: src/components/profile-steps.tsx:32
+#: src/components/profile-steps.tsx:35
 msgid "Open the Actions tab, pick \"Zen garden\", and press \"Run workflow\". After that it runs once a day. GitHub stops daily runs after 60 days with no activity in the repository. You can turn them on again in the same place."
 msgstr "Actionsタブで「Zen garden」を選び、「Run workflow」を押します。そのあとは1日1回動きます。リポジトリに60日間動きがないと、GitHubが毎日の実行を止めます。同じ場所で再開できます。"
 
@@ -230,11 +230,11 @@ msgstr "ピクセルの大きさ"
 msgid "Play"
 msgstr "再生"
 
-#: src/components/save-panel.tsx:106
+#: src/components/save-panel.tsx:109
 msgid "PNG, dark"
 msgstr "PNG ダーク"
 
-#: src/components/save-panel.tsx:104
+#: src/components/save-panel.tsx:107
 msgid "PNG, light"
 msgstr "PNG ライト"
 
@@ -244,10 +244,10 @@ msgid "Privacy"
 msgstr "プライバシー"
 
 #: src/lib/page-meta.ts:13
-msgid "Privacy: Zen garden banner"
-msgstr "プライバシー: Zen garden banner"
+msgid "Privacy: ZEN Garden Banner"
+msgstr "プライバシー: ZEN Garden Banner"
 
-#: src/components/profile-steps.tsx:40
+#: src/components/profile-steps.tsx:43
 msgid "Put this in your README."
 msgstr "次の内容をREADMEに貼り付けます。"
 
@@ -269,7 +269,7 @@ msgstr "{name}を読み込んでいます"
 msgid "Reading the profile"
 msgstr "プロフィールを読み込んでいます"
 
-#: src/components/profile-steps.tsx:41
+#: src/components/profile-steps.tsx:44
 msgid "README text"
 msgstr "READMEの内容"
 
@@ -305,11 +305,11 @@ msgstr "砂の色"
 msgid "Sand cone"
 msgstr "盛り砂"
 
-#: src/components/save-panel.tsx:70
+#: src/components/save-panel.tsx:73
 msgid "Save"
 msgstr "保存"
 
-#: src/components/save-panel.tsx:120
+#: src/components/save-panel.tsx:123
 msgid "Saved {name}"
 msgstr "{name}を保存しました"
 
@@ -322,11 +322,11 @@ msgstr "青海波"
 msgid "Season"
 msgstr "季節"
 
-#: src/components/profile-steps.tsx:86
+#: src/components/profile-steps.tsx:89
 msgid "Select the text and copy it"
 msgstr "文字を選択してコピーしてください"
 
-#: src/components/save-panel.tsx:81
+#: src/components/save-panel.tsx:84
 msgid "Share"
 msgstr "共有"
 
@@ -387,11 +387,11 @@ msgstr "夏"
 msgid "The answer from GitHub stays in the memory of the server for up to 1 hour. Your network address also stays in memory for up to 1 hour, to limit how often one visitor can ask. Neither is written to logs or to disk."
 msgstr "GitHubから受け取ったデータは、最長1時間サーバーのメモリに残ります。あなたのIPアドレスも、利用回数を制限するため、最長1時間メモリに残ります。どちらもログやディスクには書き込みません。"
 
-#: src/components/save-panel.tsx:125
+#: src/components/save-panel.tsx:128
 msgid "The browser did not share the file. You can find it in your downloads."
 msgstr "ブラウザで共有できませんでした。ファイルはダウンロードにあります。"
 
-#: src/components/save-panel.tsx:122
+#: src/components/save-panel.tsx:125
 msgid "The picture could not be made. Try again."
 msgstr "画像を作れませんでした。もう一度お試しください。"
 
@@ -447,7 +447,7 @@ msgstr "ほかに関わる事業者"
 msgid "Winter"
 msgstr "冬"
 
-#: src/components/profile-steps.tsx:29
+#: src/components/profile-steps.tsx:32
 msgid "Workflow text"
 msgstr "ワークフローの内容"
 
@@ -465,8 +465,8 @@ msgid "Your GitHub, as a zen garden"
 msgstr "あなたのGitHubを枯山水に"
 
 #: src/lib/page-meta.ts:9
-msgid "Zen garden banner: your GitHub, as a zen garden"
-msgstr "Zen garden banner: あなたのGitHubを枯山水に"
+msgid "ZEN Garden Banner: your GitHub, as a zen garden"
+msgstr "ZEN Garden Banner: あなたのGitHubを枯山水に"
 
 #: src/components/drawn-garden.tsx:56
 msgid "Zen garden of {label}"

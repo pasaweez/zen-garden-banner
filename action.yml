@@ -1,4 +1,4 @@
-name: Zen garden banner
+name: ZEN Garden Banner
 description: Turn your GitHub profile into a zen garden banner. Draws a light and a dark GIF and saves them on a branch.
 branding: { icon: sun, color: green }
 inputs:
