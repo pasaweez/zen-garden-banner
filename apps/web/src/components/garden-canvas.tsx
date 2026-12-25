@@ -6,6 +6,7 @@ import {
   type Options,
   type Profile,
   type Repo,
+  type Size,
   type Theme,
 } from '@/lib/garden';
 import { paint } from '@/lib/paint';
@@ -15,6 +16,7 @@ const FRAME = 0.1;
 type Props = {
   profile: Profile;
   options: Options;
+  size?: Size;
   theme: Theme;
   running: boolean;
   label: string;
@@ -24,19 +26,20 @@ type Props = {
 
 /** Draws outside React: a new frame changes only the canvas. */
 export function GardenCanvas(props: Props) {
-  const { profile, options, theme, running, label, className, onStone } = props;
+  const { profile, options, size, theme, running } = props;
+  const { label, className, onStone } = props;
   const canvas = useRef<HTMLCanvasElement>(null);
   const drawn = useRef<Garden>(null);
   const seconds = useRef(0);
 
   useLayoutEffect(() => {
-    drawn.current = garden(profile, options);
-  }, [profile, options]);
+    drawn.current = garden(profile, options, size);
+  }, [profile, options, size]);
 
   useLayoutEffect(() => {
     if (canvas.current && drawn.current)
       paint(canvas.current, drawn.current, options, theme, seconds.current);
-  }, [profile, options, theme]);
+  }, [profile, options, size, theme]);
 
   useEffect(() => {
     if (!running) return;

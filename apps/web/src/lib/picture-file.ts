@@ -1,38 +1,55 @@
 import {
   garden,
   gif,
-  HEIGHT,
-  WIDTH,
+  view,
   type Options,
   type Profile,
   type Theme,
 } from '@/lib/garden';
 import { paint } from '@/lib/paint';
+import type { PictureSize } from '@/lib/picture-size';
 
 export type Format = 'gif' | 'png';
-export type Picture = { profile: Profile; options: Options; theme: Theme };
+export type Picture = {
+  profile: Profile;
+  options: Options;
+  theme: Theme;
+  size: PictureSize;
+  scale: number;
+};
 
 const nextTask = () => new Promise<void>((done) => setTimeout(done));
 
 async function makeGif(picture: Picture, onProgress: (done: number) => void) {
-  const { profile, options, theme } = picture;
-  const bytes = await gif(profile, options, theme, (done) => {
+  const { profile, options, theme, size, scale } = picture;
+  const tick = (done: number) => {
     onProgress(done);
     return nextTask();
-  });
+  };
+  const bytes = await gif(
+    profile,
+    options,
+    theme,
+    tick,
+    undefined,
+    size,
+    scale,
+  );
   return new Blob([bytes], { type: 'image/gif' });
 }
 
-async function makePng({ profile, options, theme }: Picture) {
+async function makePng({ profile, options, theme, size, scale }: Picture) {
   const small = document.createElement('canvas');
-  paint(small, garden(profile, options), options, theme, 0);
+  paint(small, garden(profile, options, size), options, theme, 0);
   const full = document.createElement('canvas');
-  full.width = WIDTH;
-  full.height = HEIGHT;
+  full.width = size.w * scale;
+  full.height = size.h * scale;
   const context = full.getContext('2d');
   if (!context) throw new Error('No canvas');
   context.imageSmoothingEnabled = false;
-  context.drawImage(small, 0, 0, WIDTH, HEIGHT);
+  // Whole garden pixels. The canvas cuts the last one when it does not fit.
+  const cell = view(options, size).c * scale;
+  context.drawImage(small, 0, 0, small.width * cell, small.height * cell);
   return new Promise<Blob>((done, fail) =>
     full.toBlob(
       (blob) => (blob ? done(blob) : fail(new Error('No picture'))),
@@ -49,7 +66,8 @@ export async function makeFile(
   const blob = await (format === 'gif'
     ? makeGif(picture, onProgress)
     : makePng(picture));
-  const name = `zen-garden-${picture.profile.label}-${picture.theme}.${format}`;
+  const { profile, size, scale, theme } = picture;
+  const name = `zen-garden-${profile.label}-${size.id}-${scale}x-${theme}.${format}`;
   return new File([blob], name, { type: blob.type });
 }
 

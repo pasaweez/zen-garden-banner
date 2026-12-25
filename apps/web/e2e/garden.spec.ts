@@ -1,13 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import {
-  gif,
-  HEIGHT,
-  parseOptions,
-  WIDTH,
-  type Profile,
-} from '../src/lib/garden.ts';
+import { BANNER, gif, parseOptions, type Profile } from '../src/lib/garden.ts';
 
 let visitor = 0;
 
@@ -86,7 +80,7 @@ test('the garden fits the window and stays in every language', async ({
     await expect(page).toHaveURL(address);
     const first = page.getByRole('combobox', { name: option });
     await expect(first).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('canvas')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.garden-frame')).toBeInViewport({ ratio: 1 });
     expect(await picture(page)).toBe(before);
     expect(await overflow(page)).toBe(0);
   }
@@ -106,7 +100,7 @@ test('the garden fits the window and stays in every language', async ({
 
   const scrollDown = () => page.evaluate(() => scrollTo(0, 400));
   await scrollDown();
-  await expect(page.locator('canvas')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.garden-frame')).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 844, height: 450 });
   await scrollDown();
   await expect(page.locator('canvas')).not.toBeInViewport({ ratio: 1 });
@@ -162,15 +156,34 @@ test('the saved files hold the garden on the screen', async ({ page }) => {
   };
 
   const moving = await save('GIF, dark');
-  expect(moving.name).toBe('zen-garden-stone-friend-dark.gif');
-  const expected = await gif(profile, parseOptions('season=autumn'), 'dark');
+  expect(moving.name).toBe('zen-garden-stone-friend-banner-2x-dark.gif');
+  const autumn = parseOptions('season=autumn');
+  const expected = await gif(
+    profile,
+    autumn,
+    'dark',
+    null,
+    undefined,
+    BANNER,
+    2,
+  );
   expect(moving.bytes.equals(expected)).toBe(true);
 
+  const box = async () => (await page.locator('.garden-frame').boundingBox())!;
+  await page
+    .getByRole('combobox', { name: 'Picture size' })
+    .selectOption('LinkedIn cover');
+  await expect
+    .poll(async () => (await box()).width / (await box()).height)
+    .toBeCloseTo(4, 1);
+  expect(await overflow(page)).toBe(0);
   const still = await save('PNG, light');
-  expect(still.name).toBe('zen-garden-stone-friend-light.png');
+  expect(still.name).toBe(
+    'zen-garden-stone-friend-linkedin-cover-2x-light.png',
+  );
   expect(still.bytes.toString('latin1', 1, 4)).toBe('PNG');
-  expect(still.bytes.readUInt32BE(16)).toBe(WIDTH);
-  expect(still.bytes.readUInt32BE(20)).toBe(HEIGHT);
+  expect(still.bytes.readUInt32BE(16)).toBe(2800);
+  expect(still.bytes.readUInt32BE(20)).toBe(700);
 });
 
 test('works with the keyboard and has no axe findings', async ({ page }) => {

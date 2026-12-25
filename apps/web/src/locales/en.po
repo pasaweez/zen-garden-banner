@@ -19,12 +19,16 @@ msgstr "{label}: {stones, plural, one {# stone} other {# stones}}, active on {ac
 msgid "{name}: {commits, plural, one {# commit} other {# commits}}, made {born}, last push {push}, {lang}"
 msgstr "{name}: {commits, plural, one {# commit} other {# commits}}, made {born}, last push {push}, {lang}"
 
+#: src/components/save-panel.tsx:183
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} pixels"
+
 #: src/components/status-line.tsx:78
 msgid "A username has only letters, numbers, and single hyphens, up to 39."
 msgstr "A username has only letters, numbers, and single hyphens, up to 39."
 
 #: src/components/profile-steps.tsx:17
-#: src/components/save-panel.tsx:93
+#: src/components/save-panel.tsx:116
 msgid "Add to my GitHub profile"
 msgstr "Add to my GitHub profile"
 
@@ -43,6 +47,10 @@ msgstr "An example garden"
 #: src/lib/option-fields.ts:129
 msgid "Autumn"
 msgstr "Autumn"
+
+#: src/lib/picture-size.ts:15
+msgid "Banner"
+msgstr "Banner"
 
 #: src/lib/option-fields.ts:40
 msgid "Checks (ichimatsu)"
@@ -76,7 +84,7 @@ msgstr "Days with activity in the last year"
 msgid "Draw garden"
 msgstr "Draw garden"
 
-#: src/components/save-panel.tsx:122
+#: src/components/save-panel.tsx:214
 msgid "Drawing {percent}"
 msgstr "Drawing {percent}"
 
@@ -100,11 +108,11 @@ msgstr "From profile"
 msgid "Garden options"
 msgstr "Garden options"
 
-#: src/components/save-panel.tsx:104
+#: src/components/save-panel.tsx:196
 msgid "GIF, dark"
 msgstr "GIF, dark"
 
-#: src/components/save-panel.tsx:102
+#: src/components/save-panel.tsx:194
 msgid "GIF, light"
 msgstr "GIF, light"
 
@@ -169,6 +177,14 @@ msgstr "Light"
 msgid "Light or dark"
 msgstr "Light or dark"
 
+#: src/lib/picture-size.ts:18
+msgid "LinkedIn cover"
+msgstr "LinkedIn cover"
+
+#: src/components/save-panel.tsx:101
+msgid "LinkedIn does not take a GIF as a cover."
+msgstr "LinkedIn does not take a GIF as a cover."
+
 #: src/components/how-to-read.tsx:21
 msgid "Main language"
 msgstr "Main language"
@@ -222,6 +238,10 @@ msgstr "Pause"
 msgid "Peaked waves (kataonami)"
 msgstr "Peaked waves (kataonami)"
 
+#: src/components/save-panel.tsx:130
+msgid "Picture size"
+msgstr "Picture size"
+
 #: src/lib/option-fields.ts:145
 msgid "Pixel size"
 msgstr "Pixel size"
@@ -230,13 +250,17 @@ msgstr "Pixel size"
 msgid "Play"
 msgstr "Play"
 
-#: src/components/save-panel.tsx:109
+#: src/components/save-panel.tsx:201
 msgid "PNG, dark"
 msgstr "PNG, dark"
 
-#: src/components/save-panel.tsx:107
+#: src/components/save-panel.tsx:199
 msgid "PNG, light"
 msgstr "PNG, light"
+
+#: src/lib/picture-size.ts:24
+msgid "Post or link picture"
+msgstr "Post or link picture"
 
 #: src/components/privacy-page.tsx:15
 #: src/components/site-footer.tsx:21
@@ -305,11 +329,11 @@ msgstr "Sand color"
 msgid "Sand cone"
 msgstr "Sand cone"
 
-#: src/components/save-panel.tsx:73
+#: src/components/save-panel.tsx:89
 msgid "Save"
 msgstr "Save"
 
-#: src/components/save-panel.tsx:123
+#: src/components/save-panel.tsx:215
 msgid "Saved {name}"
 msgstr "Saved {name}"
 
@@ -326,13 +350,17 @@ msgstr "Season"
 msgid "Select the text and copy it"
 msgstr "Select the text and copy it"
 
-#: src/components/save-panel.tsx:84
+#: src/components/save-panel.tsx:107
 msgid "Share"
 msgstr "Share"
 
 #: src/lib/option-fields.ts:96
 msgid "Sharp"
 msgstr "Sharp"
+
+#: src/components/save-panel.tsx:165
+msgid "Sharpness"
+msgstr "Sharpness"
 
 #: src/lib/option-fields.ts:147
 msgid "Small"
@@ -387,11 +415,11 @@ msgstr "Summer"
 msgid "The answer from GitHub stays in the memory of the server for up to 1 hour. Your network address also stays in memory for up to 1 hour, to limit how often one visitor can ask. Neither is written to logs or to disk."
 msgstr "The answer from GitHub stays in the memory of the server for up to 1 hour. Your network address also stays in memory for up to 1 hour, to limit how often one visitor can ask. Neither is written to logs or to disk."
 
-#: src/components/save-panel.tsx:128
+#: src/components/save-panel.tsx:220
 msgid "The browser did not share the file. You can find it in your downloads."
 msgstr "The browser did not share the file. You can find it in your downloads."
 
-#: src/components/save-panel.tsx:125
+#: src/components/save-panel.tsx:217
 msgid "The picture could not be made. Try again."
 msgstr "The picture could not be made. Try again."
 
@@ -459,7 +487,7 @@ msgstr "You asked many times. Try again {wait}."
 msgid "Your browser draws the garden and makes the pictures. They are not sent to the server. The site sets no cookies of its own and counts no visits."
 msgstr "Your browser draws the garden and makes the pictures. They are not sent to the server. The site sets no cookies of its own and counts no visits."
 
-#: src/components/drawn-garden.tsx:63
+#: src/components/drawn-garden.tsx:84
 #: src/components/garden-sign.tsx:54
 msgid "Your GitHub, as a zen garden"
 msgstr "Your GitHub, as a zen garden"
@@ -468,7 +496,7 @@ msgstr "Your GitHub, as a zen garden"
 msgid "ZEN Garden Banner: your GitHub, as a zen garden"
 msgstr "ZEN Garden Banner: your GitHub, as a zen garden"
 
-#: src/components/drawn-garden.tsx:56
+#: src/components/drawn-garden.tsx:75
 msgid "Zen garden of {label}"
 msgstr "Zen garden of {label}"
 

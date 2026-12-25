@@ -89,7 +89,7 @@ Write them as `name=value` with `&` between them.
 
 ## The website
 
-`apps/web` is the code of [the website](https://zen-garden-banner.helix-code-labs.com), where you type a username, change the garden, and save it as a GIF or PNG for any use. It is in English, Thai, and Japanese. `server.mjs` sends the page and reads the profile from GitHub. It needs Node 24 and pnpm:
+`apps/web` is the code of [the website](https://zen-garden-banner.helix-code-labs.com), where you type a username, change the garden, and save it as a GIF or PNG for any use. You can pick a size (banner, LinkedIn cover, or post) and a sharpness (1x, 2x, or 3x). The Action always makes the 840 x 324 banner. It is in English, Thai, and Japanese. `server.mjs` sends the page and reads the profile from GitHub. It needs Node 24 and pnpm:
 
 ```sh
 pnpm install

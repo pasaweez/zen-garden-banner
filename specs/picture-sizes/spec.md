@@ -64,7 +64,7 @@ The spike has working code: 16 lines added and 12 removed in `garden.js`. Its de
 | Typing any width and height | Someone needs a size that is not in the list |
 | Sizes in the GitHub Action | Someone asks. GitHub shows the banner |
 | Video | A test shows that a GIF does not move in a LinkedIn post, and the owner wants it to |
-| Web Worker | The measurement in issue 01 shows a freeze over 1 second |
+| Web Worker | A freeze is over 1 second. Measured on this version with the CPU slowed 4 times: 0.71 s at most, for Post at 3x with small pixels |
 
 ## Not known yet
 

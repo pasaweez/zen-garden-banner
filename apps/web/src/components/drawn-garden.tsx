@@ -1,5 +1,5 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { GardenCanvas } from '@/components/garden-canvas';
 import { GardenOptions } from '@/components/garden-options';
 import { GardenTools } from '@/components/garden-tools';
@@ -8,8 +8,15 @@ import { ProfileSteps } from '@/components/profile-steps';
 import { SavePanel } from '@/components/save-panel';
 import { StatusLine } from '@/components/status-line';
 import type { NamedFailure } from '@/hooks/use-profile';
-import type { Options, Profile, Repo, Theme } from '@/lib/garden';
+import {
+  view,
+  type Options,
+  type Profile,
+  type Repo,
+  type Theme,
+} from '@/lib/garden';
 import { groundColor } from '@/lib/paint';
+import { SIZES } from '@/lib/picture-size';
 
 type Props = {
   profile: Profile;
@@ -32,10 +39,22 @@ export function DrawnGarden(props: Props) {
   const stepsId = useId();
   const [stone, setStone] = useState<Repo>();
   const [stepsOpen, setStepsOpen] = useState(false);
+  const [size, setSize] = useState(SIZES[0]);
   const stage = useRef<HTMLDivElement>(null);
   const { label } = profile;
+  const { c, W, H } = view(options, size);
 
-  useEffect(() => setStone(undefined), [profile, options, reading, failure]);
+  // On the root element, because the scroll padding of the page needs it too.
+  useLayoutEffect(() => {
+    const { style } = document.documentElement;
+    style.setProperty('--garden-shape', `${size.w} / ${size.h}`);
+    return () => void style.removeProperty('--garden-shape');
+  }, [size]);
+
+  useEffect(
+    () => setStone(undefined),
+    [profile, options, size, reading, failure],
+  );
 
   // The sign with the pressed button is gone. Without this, the keyboard starts over.
   useEffect(() => {
@@ -51,12 +70,22 @@ export function DrawnGarden(props: Props) {
         className="garden-stage outline-none"
         style={{ background: groundColor(options, theme) }}
       >
-        <GardenCanvas
-          {...{ profile, options, theme, running }}
-          label={t`Zen garden of ${label}`}
-          className="garden-frame touch-manipulation"
-          onStone={setStone}
-        />
+        <div className="garden-frame overflow-hidden">
+          {/* A little wider than the frame when the last garden pixel is cut, as in the file. */}
+          <div
+            style={{
+              width: `${((W * c) / size.w) * 100}%`,
+              height: `${((H * c) / size.h) * 100}%`,
+            }}
+          >
+            <GardenCanvas
+              {...{ profile, options, size, theme, running }}
+              label={t`Zen garden of ${label}`}
+              className="size-full touch-manipulation"
+              onStone={setStone}
+            />
+          </div>
+        </div>
       </div>
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-12 gap-y-1 px-4 pt-3 md:px-6">
         <h1 className="sr-only">
@@ -87,7 +116,8 @@ export function DrawnGarden(props: Props) {
             onChange={props.onChange}
           />
           <SavePanel
-            {...{ profile, options, stepsOpen, stepsId }}
+            {...{ profile, options, size, stepsOpen, stepsId }}
+            onSize={setSize}
             onSteps={setStepsOpen}
           />
         </div>

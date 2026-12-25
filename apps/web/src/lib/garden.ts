@@ -37,6 +37,8 @@ export type Options = {
   px: number;
   salt: number;
 };
+/** Output pixels at 1x. */
+export type Size = { w: number; h: number };
 /** W and H are in garden pixels. `hit` holds the index into `S` of the stone at each pixel, or -1. */
 export type Garden = {
   W: number;
@@ -48,13 +50,18 @@ export type Garden = {
 };
 
 export const LOOP: number = shared.LOOP;
-export const WIDTH: number = shared.FW;
-export const HEIGHT: number = shared.FH;
+export const BANNER: Size = shared.BANNER;
 export const DEFAULTS = shared.DEF as Options;
 export const garden = shared.garden as unknown as (
   profile: Profile,
   options: Options,
+  size?: Size,
 ) => Garden;
+/** `c` is the output pixels for one garden pixel at 1x. The last garden pixel may be cut. */
+export const view = shared.view as unknown as (
+  options: Options,
+  size: Size,
+) => { c: number; W: number; H: number };
 export const palette = shared.palette as unknown as (
   theme: Theme,
   options: Options,
@@ -65,6 +72,8 @@ export const gif = shared.gif as unknown as (
   theme: Theme,
   tick?: ((done: number) => Promise<void>) | null,
   frames?: number,
+  size?: Size,
+  scale?: number,
 ) => Promise<Uint8Array<ArrayBuffer>>;
 /** Throws on a name or value it does not know. */
 export const parseOptions = shared.parseOptions as unknown as (
