@@ -1,37 +1,72 @@
 @import 'tailwindcss';
 
-/* Light theme only: stop the shadcn `dark:` classes from following the OS. */
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn/ui "neutral" tokens, light theme only. */
+/* Thai letters only, so other letters stay in the system font. */
+@font-face {
+  font-family: 'IBM Plex Sans Thai Looped';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/plex-thai-looped-400.woff2') format('woff2');
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Thai Looped';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/plex-thai-looped-600.woff2') format('woff2');
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Paper, stone and moss. Text has a contrast of 4.5:1 or more, control borders 3:1 or more. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.52 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.708 0 0);
-  --ring: oklch(0.556 0 0);
+  color-scheme: light;
+  --radius: 0.25rem;
+  --background: #f3f4f1;
+  --foreground: #23282b;
+  --card: #fbfbfa;
+  --card-foreground: #23282b;
+  --primary: #3f5b33;
+  --primary-foreground: #ffffff;
+  --muted: #d9dcd7;
+  --muted-foreground: #5c6468;
+  --accent: #e6e8e3;
+  --accent-foreground: #23282b;
+  --destructive: #a3341f;
+  --border: #d9dcd7;
+  --input: #7c8487;
+  --ring: #3f5b33;
+  --ground: #ebe5d8;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #11151b;
+  --foreground: #e4e8ea;
+  --card: #181e26;
+  --card-foreground: #e4e8ea;
+  --primary: #9dbb86;
+  --primary-foreground: #11151b;
+  --muted: #29313a;
+  --muted-foreground: #9aa4ab;
+  --accent: #222932;
+  --accent-foreground: #e4e8ea;
+  --destructive: #f0a08c;
+  --border: #29313a;
+  --input: #75808a;
+  --ring: #9dbb86;
+  --ground: #1a2029;
 }
 
 @theme inline {
+  --radius-md: var(--radius);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -39,6 +74,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-ground: var(--ground);
 }
 
 @layer base {
@@ -48,5 +84,62 @@
   body {
     background: var(--background);
     color: var(--foreground);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
   }
+  html[lang='th'] body {
+    font-family: 'IBM Plex Sans Thai Looped', system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  html[lang='ja'] body {
+    font-family:
+      'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', system-ui, sans-serif;
+  }
+  h1,
+  h2 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  html[lang='ja'] :is(h1, h2, p) {
+    word-break: auto-phrase;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* The garden after drawing: whole, centered, and at most 60 % of the window high. */
+@utility garden-frame {
+  width: min(100%, calc(60svh * 840 / 324));
+  aspect-ratio: 840 / 324;
+  margin-inline: auto;
+}
+
+/* The garden stays at the top while the options scroll, but not in a low window. */
+@utility garden-stage {
+  @media (min-height: 500px) {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}
+
+/* A control that gets the focus must not hide under the garden. */
+html:has(.garden-stage) {
+  @media (min-height: 500px) {
+    scroll-padding-top: calc(min(60svh, 100vw * 324 / 840) + 1rem);
+  }
+}
+
+/* first-paint.js sets `shared` when the address has a name. */
+html.shared .before-drawing,
+html:not(.shared) .shared-link-only {
+  display: none;
 }
