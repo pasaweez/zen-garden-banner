@@ -6,11 +6,11 @@ export type Page = (typeof PAGES)[number];
 
 const META = {
   home: {
-    title: msg`Zen garden banner: your GitHub, as a zen garden`,
+    title: msg`ZEN Garden Banner: your GitHub, as a zen garden`,
     description: msg`Type a GitHub username and see the profile as a raked zen garden. Change it, then save it as a GIF or PNG for any use. Free and open source.`,
   },
   privacy: {
-    title: msg`Privacy: Zen garden banner`,
+    title: msg`Privacy: ZEN Garden Banner`,
     description: msg`What this site reads, how long it keeps it, and how to ask for removal.`,
   },
 };

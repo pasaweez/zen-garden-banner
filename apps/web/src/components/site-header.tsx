@@ -21,7 +21,7 @@ export function SiteHeader({ page }: { page: Page }) {
       >
         <RippleMark />
         <span className="max-sm:sr-only" lang="en">
-          zen garden banner
+          ZEN Garden Banner
         </span>
       </Link>
       <nav aria-label={t`Language`} className="flex">

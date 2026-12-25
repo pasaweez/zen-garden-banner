@@ -1,4 +1,4 @@
-# Zen garden banner
+# ZEN Garden Banner
 
 Turn a GitHub profile into a zen garden. Each stone is one of your repositories. You get a GIF for light pages and a GIF for dark pages.
 
