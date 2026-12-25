@@ -110,6 +110,12 @@ PNG sizes come from a small writer in `png.mjs` (RGB, no row filter). A browser'
 - Leaf count must grow with the canvas area, or large canvases look bare.
 - Today `makePng` stretches to 840x324. With `px=4` or other sizes that do not divide, this is not a whole-number scale. An export feature should use the output size from `view()`.
 
+## After the spike: real uploads
+
+Three covers were uploaded to LinkedIn. 2800 x 700 came back almost unchanged. The numbers are in the [spec](../../specs/picture-sizes/spec.md#why-the-linkedin-cover-is-2800-x-700). So 1584 x 396, used in the pictures here, is not the size to build.
+
+"Wrong color" means more than 12 levels (RGB distance) from every color the garden uses.
+
 ## Not done
 
 - The web app (`paint.ts`, `picture-file.ts`, the UI) and the GitHub Action were not touched.

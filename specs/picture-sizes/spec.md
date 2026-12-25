@@ -17,10 +17,10 @@ Two choices in the Save panel, above the four save buttons.
 | Name | Pixels at 1x | Files | For |
 |---|---|---|---|
 | Banner (default) | 840 x 324 | GIF, PNG | A GitHub profile |
-| LinkedIn cover | 1584 x 396 | PNG only | The cover of a personal profile. LinkedIn takes JPG or PNG there, and no GIF |
+| LinkedIn cover | 1400 x 350, always saved at 2x: 2800 x 700 | PNG only | The cover of a personal profile. LinkedIn takes JPG or PNG there, and no GIF |
 | Post | 1200 x 630 | GIF, PNG | A LinkedIn post, and the picture of a shared link on LinkedIn or Facebook |
 
-**Sharpness**: 1x, 2x, 3x. The default is 2x. The panel shows the result, such as "3168 x 792 pixels". So a saved Banner is 1680 x 648 by default. The Action still makes 840 x 324.
+**Sharpness**: 1x, 2x, 3x. The default is 2x. The panel shows the result, such as "2400 x 1260 pixels". LinkedIn cover has no choice: it is always 2x. So a saved Banner is 1680 x 648 by default. The Action still makes 840 x 324.
 
 - For LinkedIn cover, the two GIF buttons are off, with one line that says why.
 - The garden on the screen changes to the chosen size, so it still shows what the visitor saves.
@@ -28,6 +28,18 @@ Two choices in the Save panel, above the four save buttons.
 - A new size or sharpness clears the ready file, as an option change does today.
 
 Sizes and rules come from the [platform notes](../../spikes/picture-sizes/platforms.md). Of 11 export tools, 8 have a scale choice and 3 have platform sizes ([notes](../../spikes/picture-sizes/export-ui.md)).
+
+## Why the LinkedIn cover is 2800 x 700
+
+LinkedIn's help page recommends 1584 x 396. But the file it sends to visitors is a JPEG about 1400 pixels wide. The owner uploaded three covers on 2026-12-25, and we measured the file LinkedIn sent back:
+
+| Upload | LinkedIn sent | Pixels with a wrong color |
+|---|---|---|
+| 3168 x 792 | 1400 x 349 | 15.1 % |
+| 1400 x 350 | 1400 x 350 | 32.3 % |
+| 2800 x 700 | 1400 x 350 | 1.8 % |
+
+At 2800 x 700, a garden pixel is 6 pixels wide and becomes exactly 3. At 3168 x 792 it becomes 2.65, so its edges get soft. We do not know why the 1400 x 350 upload was worst. Each size was uploaded once. If covers look soft again, LinkedIn may have changed its size: measure again.
 
 ## How it draws
 
@@ -56,22 +68,22 @@ The spike has working code: 16 lines added and 12 removed in `garden.js`. Its de
 
 ## Not known yet
 
-- **Is it sharper on LinkedIn?** LinkedIn may resize and compress the upload. Only an upload shows the result.
+- **Is Post sharp on LinkedIn?** Only the cover was measured.
 - **Does a GIF move in a LinkedIn post?** No official page says so. The help page also gives a limit of "500 frames or 36,152,320 pixels". If that counts all 120 frames together, Post is over the limit at 1x (90,720,000). Banner fits at 1x (32,659,200) but not at 2x.
 - **What does the profile photo hide?** LinkedIn gives no numbers. The largest claim, from a third party, is 568 x 264 at the bottom left. That would hide part of the largest stone group. The garden may need to move to the right.
 
-The owner's test upload answers these before any code. Then this spec changes if it must.
+The cover size is settled. The owner's upload of the two GIFs, and a look at the profile photo, answer the rest.
 
 ## Checks
 
 - GIFs without a view have the same bytes before and after: default options, all objects on, checks in winter, and pixel sizes 2 and 4. Light and dark, moving and still.
 - `node test.mjs`: for each size at 1x, 2x, and 3x, the GIF header has the exact pixels.
 - Site test: LinkedIn cover turns the GIF buttons off, the file name is right, and a new size takes Share away.
-- Browser test: the saved PNG of LinkedIn cover at 2x is 3168 x 792.
+- Browser test: the saved PNG of LinkedIn cover is 2800 x 700.
 - Look at each size on a desktop and at 320 px wide, in three languages.
 
 ## Order
 
-1. The owner uploads the test files to LinkedIn: the cover at 1x and 2x, and the Banner and Post GIFs at 1x.
+1. The owner uploads test files to LinkedIn. The cover is done. The Banner and Post GIFs at 1x are left.
 2. [Draw any size](issues/01-draw-any-size.md)
 3. [Choose size and sharpness](issues/02-choose-size.md)
