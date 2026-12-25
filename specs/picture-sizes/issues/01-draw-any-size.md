@@ -1,6 +1,6 @@
 # 01. Draw any size
 
-Needs the owner's test upload.
+Needs nothing. The cover size is measured.
 
 Bring the "extend" part of the [spike](../../../spikes/picture-sizes/README.md) into `garden.js`. Leave out its "layout" mode. Add the view type to `apps/web/src/lib/garden.ts`.
 

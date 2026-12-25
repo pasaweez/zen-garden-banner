@@ -1,6 +1,6 @@
 # Picture sizes and sharper files
 
-Status: draft, waits for the owner.
+Status: accepted by the owner on 2026-12-25.
 
 ## Goal
 
