@@ -2,12 +2,16 @@
 
 Turn a GitHub profile into a zen garden. Each stone is one of your repositories. You get a GIF for light pages and a GIF for dark pages.
 
-Try it with any username at [zen-garden-banner.helix-code-labs.com](https://zen-garden-banner.helix-code-labs.com). To keep it fresh on your profile, use the GitHub Action below.
+Try it with any username. To keep it fresh on your profile, use the GitHub Action below.
 
+**[Open ZEN Garden Banner](https://zen-garden-banner.helix-code-labs.com)**
+
+<a href="https://zen-garden-banner.helix-code-labs.com">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.gif">
   <img alt="Pixel art of a raked zen garden with three groups of stones and falling leaves" src="docs/light.gif">
 </picture>
+</a>
 
 ## Put it on your profile
 
